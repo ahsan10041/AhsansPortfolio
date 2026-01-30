@@ -219,12 +219,12 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={status === 'sending'}
-                className={`group w-full flex items-center justify-center gap-3 px-8 py-4 font-medium border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${
+                className={`group w-full flex items-center justify-center gap-3 px-8 py-4 font-medium rounded-xl border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${
                   status === 'success' 
-                    ? 'bg-[#D1FAE5]/20 text-[#D1FAE5] border-[#D1FAE5]/30' 
+                    ? 'bg-[#A7F3D0]/20 text-[#A7F3D0] border-[#A7F3D0]/30' 
                     : status === 'error'
                     ? 'bg-red-500/20 text-red-400 border-red-500/30'
-                    : 'bg-[#4F46E5] text-white hover:bg-[#4F46E5]/20 border-[#4F46E5]'
+                    : 'bg-[#6366F1] text-white hover:bg-[#6366F1]/80 border-[#6366F1] shadow-lg shadow-[#6366F1]/25'
                 }`}
                 whileHover={{ scale: status === 'idle' ? 1.01 : 1 }}
                 whileTap={{ scale: status === 'idle' ? 0.99 : 1 }}
