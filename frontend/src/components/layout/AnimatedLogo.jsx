@@ -12,7 +12,7 @@ const AnimatedLogo = ({ className = '' }) => {
       opacity: 1,
       transition: {
         pathLength: {
-          duration: 1.5,
+          duration: 1.2,
           ease: 'easeInOut'
         },
         opacity: {
@@ -22,7 +22,7 @@ const AnimatedLogo = ({ className = '' }) => {
     }
   };
 
-  const crossbarVariants = {
+  const slashVariants = {
     hidden: {
       pathLength: 0,
       opacity: 0
@@ -32,7 +32,7 @@ const AnimatedLogo = ({ className = '' }) => {
       opacity: 1,
       transition: {
         pathLength: {
-          duration: 0.6,
+          duration: 0.8,
           ease: 'easeOut'
         },
         opacity: {
@@ -47,8 +47,8 @@ const AnimatedLogo = ({ className = '' }) => {
     visible: {
       opacity: 1,
       transition: {
-        delay: 1.8,
-        duration: 0.6
+        delay: 1.6,
+        duration: 0.5
       }
     }
   };
@@ -70,8 +70,9 @@ const AnimatedLogo = ({ className = '' }) => {
           fill="none"
         >
           <path
-            d="M10 44 L25 8 L40 44 M16 30 L34 30
-               M52 44 L67 8 L82 44 M58 30 L76 30"
+            d="M8 44 C14 30, 20 12, 26 8 C32 12, 38 30, 44 44
+               M50 44 C56 30, 62 12, 68 8 C74 12, 80 30, 86 44
+               M5 32 L90 26"
             stroke="#6366F1"
             strokeWidth="4"
             strokeLinecap="round"
@@ -93,6 +94,11 @@ const AnimatedLogo = ({ className = '' }) => {
             <stop offset="50%" stopColor="#A5B4FC" />
             <stop offset="100%" stopColor="#A7F3D0" />
           </linearGradient>
+          <linearGradient id="slashGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#A7F3D0" />
+            <stop offset="50%" stopColor="#A5B4FC" />
+            <stop offset="100%" stopColor="#6366F1" />
+          </linearGradient>
           <filter id="logoGlow">
             <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
             <feMerge>
@@ -102,91 +108,42 @@ const AnimatedLogo = ({ className = '' }) => {
           </filter>
         </defs>
         
-        {/* First A - Left stroke */}
+        {/* First A - Cursive Style */}
         <motion.path
-          d="M10 44 L25 8"
-          stroke="url(#logoGradient)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#logoGlow)"
-          variants={pathVariants}
-        />
-        
-        {/* First A - Right stroke */}
-        <motion.path
-          d="M25 8 L40 44"
-          stroke="url(#logoGradient)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#logoGlow)"
-          variants={pathVariants}
-        />
-        
-        {/* First A - Crossbar */}
-        <motion.path
-          d="M16 30 L34 30"
+          d="M8 44 C14 30, 20 12, 26 8 C32 12, 38 30, 44 44"
           stroke="url(#logoGradient)"
           strokeWidth="3"
           strokeLinecap="round"
+          strokeLinejoin="round"
           filter="url(#logoGlow)"
-          variants={crossbarVariants}
+          variants={pathVariants}
+        />
+        
+        {/* Second A - Cursive Style */}
+        <motion.path
+          d="M50 44 C56 30, 62 12, 68 8 C74 12, 80 30, 86 44"
+          stroke="url(#logoGradient)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#logoGlow)"
+          variants={pathVariants}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.2 }}
+        />
+        
+        {/* Single Inclined Slash Through Both A's - Fashion Style */}
+        <motion.path
+          d="M5 34 L90 24"
+          stroke="url(#slashGradient)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          filter="url(#logoGlow)"
+          variants={slashVariants}
           initial="hidden"
           animate="visible"
           transition={{ delay: 1.2 }}
-        />
-        
-        {/* Second A - Left stroke */}
-        <motion.path
-          d="M52 44 L67 8"
-          stroke="url(#logoGradient)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#logoGlow)"
-          variants={pathVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.3 }}
-        />
-        
-        {/* Second A - Right stroke */}
-        <motion.path
-          d="M67 8 L82 44"
-          stroke="url(#logoGradient)"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#logoGlow)"
-          variants={pathVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.3 }}
-        />
-        
-        {/* Second A - Crossbar */}
-        <motion.path
-          d="M58 30 L76 30"
-          stroke="url(#logoGradient)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          filter="url(#logoGlow)"
-          variants={crossbarVariants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1.4 }}
-        />
-
-        {/* Small decorative dot between letters */}
-        <motion.circle
-          cx="46"
-          cy="44"
-          r="2"
-          fill="url(#logoGradient)"
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.6, duration: 0.3 }}
         />
       </svg>
     </motion.div>
