@@ -23,7 +23,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-[#08080C] border-t border-white/5">
+    <footer className="relative bg-[#0F0F14] border-t border-white/5">
       {/* Grid Pattern */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
       
@@ -47,7 +47,7 @@ const Footer = () => {
                 href={profileData.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:border-[#6366F1]/50 hover:bg-[#6366F1]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Github size={18} className="text-white/70" />
@@ -56,14 +56,14 @@ const Footer = () => {
                 href={profileData.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:border-[#6366F1]/50 hover:bg-[#6366F1]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Linkedin size={18} className="text-white/70" />
               </motion.a>
               <motion.a
                 href={`mailto:${profileData.email}`}
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:border-[#6366F1]/50 hover:bg-[#6366F1]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Mail size={18} className="text-white/70" />
