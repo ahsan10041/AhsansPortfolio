@@ -85,6 +85,33 @@ async def get_status_checks():
     
     return status_checks
 
+# Contact Form Endpoint
+@api_router.post("/contact", response_model=ContactMessage)
+async def submit_contact_form(contact: ContactMessageCreate):
+    """Store contact form submission in database"""
+    contact_dict = contact.model_dump()
+    contact_obj = ContactMessage(**contact_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = contact_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    await db.contact_messages.insert_one(doc)
+    logger.info(f"New contact message from {contact.email}: {contact.subject}")
+    
+    return contact_obj
+
+@api_router.get("/contact", response_model=List[ContactMessage])
+async def get_contact_messages():
+    """Get all contact form submissions"""
+    messages = await db.contact_messages.find({}, {"_id": 0}).to_list(1000)
+    
+    for msg in messages:
+        if isinstance(msg['timestamp'], str):
+            msg['timestamp'] = datetime.fromisoformat(msg['timestamp'])
+    
+    return messages
+
 # Include the router in the main app
 app.include_router(api_router)
 
