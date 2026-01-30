@@ -202,7 +202,7 @@ const Hero = () => {
             >
               <motion.button
                 onClick={scrollToProjects}
-                className="group flex items-center gap-3 px-8 py-4 bg-[#4F46E5] text-white font-medium hover:bg-[#4F46E5]/20 border border-[#4F46E5] transition-all duration-300"
+                className="group flex items-center gap-3 px-8 py-4 bg-[#6366F1] text-white font-medium rounded-xl hover:bg-[#6366F1]/80 shadow-lg shadow-[#6366F1]/25 transition-all duration-300"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -213,7 +213,7 @@ const Hero = () => {
               <motion.a
                 href={profileData.resumePath}
                 download="Ahsan_Ali_Resume.pdf"
-                className="group flex items-center gap-3 px-8 py-4 bg-white/5 text-white font-medium hover:bg-[#D1FAE5]/10 hover:text-[#D1FAE5] border border-white/20 hover:border-[#D1FAE5]/30 transition-all duration-300"
+                className="group flex items-center gap-3 px-8 py-4 bg-white/5 text-white font-medium rounded-xl hover:bg-[#A7F3D0]/10 hover:text-[#A7F3D0] border border-white/20 hover:border-[#A7F3D0]/30 transition-all duration-300"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
