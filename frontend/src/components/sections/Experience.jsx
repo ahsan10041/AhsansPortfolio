@@ -109,7 +109,7 @@ const Experience = () => {
   const streamOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <section id="experience" className="relative py-32 bg-[#08080C] overflow-hidden">
+    <section id="experience" className="relative py-28 bg-[#0F0F14] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
       
