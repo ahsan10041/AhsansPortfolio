@@ -127,7 +127,7 @@ const Footer = () => {
             © {currentYear} Ahsan Ali. All rights reserved.
           </p>
           <p className="text-white/30 text-xs font-mono">
-            Crafted with <span className="text-[#4F46E5]">precision</span> & <span className="text-[#D1FAE5]">passion</span>
+            Crafted with <span className="text-[#6366F1]">precision</span> & <span className="text-[#A7F3D0]">passion</span>
           </p>
         </div>
       </div>
