@@ -157,9 +157,9 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.8 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#4F46E5]/10 border border-[#4F46E5]/30 mb-8 backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#6366F1]/10 border border-[#6366F1]/30 rounded-full mb-8 backdrop-blur-sm"
             >
-              <Sparkles size={14} className="text-[#D1FAE5]" />
+              <Sparkles size={14} className="text-[#A7F3D0]" />
               <span className="text-white/70 text-sm font-mono">Available for opportunities</span>
             </motion.div>
 
