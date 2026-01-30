@@ -5,10 +5,10 @@ import AnimatedLogo from './AnimatedLogo';
 import { profileData } from '../../data/mock';
 
 const navItems = [
-  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' }
 ];
 
