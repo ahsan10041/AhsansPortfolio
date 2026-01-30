@@ -34,31 +34,31 @@ const ExperienceCard = ({ exp, index, isLast }) => {
             initial={{ height: 0 }}
             animate={isInView ? { height: '100%' } : {}}
             transition={{ duration: 0.6, delay: index * 0.15 + 0.3 }}
-            className="w-px bg-gradient-to-b from-[#4F46E5]/50 to-transparent min-h-[120px]"
+            className="w-px bg-gradient-to-b from-[#6366F1]/50 to-transparent min-h-[120px]"
           />
         )}
       </div>
 
       {/* Card Content */}
       <motion.div
-        className="flex-1 p-6 bg-white/[0.02] border border-white/5 hover:border-[#4F46E5]/30 hover:bg-[#4F46E5]/[0.02] transition-all duration-500 mb-8"
-        whileHover={{ x: 8, scale: 1.01 }}
+        className="flex-1 p-6 bg-[#1A1A24] border border-white/10 rounded-xl hover:border-[#6366F1]/30 hover:bg-[#6366F1]/[0.02] transition-all duration-500 mb-8"
+        whileHover={{ x: 8 }}
       >
         {/* Period Badge */}
-        <div className="flex items-center gap-2 text-[#4F46E5] text-xs font-mono mb-4">
+        <div className="flex items-center gap-2 text-[#6366F1] text-xs font-mono mb-4">
           <Calendar size={12} />
           {exp.period}
         </div>
 
         {/* Role */}
-        <h3 className="text-white text-xl font-semibold mb-2 group-hover:text-[#D1FAE5] transition-colors">
+        <h3 className="text-white text-xl font-semibold mb-2 group-hover:text-[#A7F3D0] transition-colors">
           {exp.role}
         </h3>
 
         {/* Company & Location */}
         <div className="flex flex-wrap items-center gap-4 mb-4">
           <span className="text-white/70 font-medium flex items-center gap-2">
-            <Briefcase size={14} className="text-[#4F46E5]" />
+            <Briefcase size={14} className="text-[#6366F1]" />
             {exp.company}
           </span>
           <span className="text-white/50 text-sm flex items-center gap-1">
@@ -76,7 +76,7 @@ const ExperienceCard = ({ exp, index, isLast }) => {
         <ul className="space-y-2 mb-4">
           {exp.highlights.map((highlight, i) => (
             <li key={i} className="flex items-start gap-2 text-white/50 text-sm">
-              <ChevronRight size={14} className="text-[#D1FAE5] mt-0.5 flex-shrink-0" />
+              <ChevronRight size={14} className="text-[#A7F3D0] mt-0.5 flex-shrink-0" />
               {highlight}
             </li>
           ))}
@@ -87,7 +87,7 @@ const ExperienceCard = ({ exp, index, isLast }) => {
           {exp.tech.map((tech, i) => (
             <span
               key={i}
-              className="px-2 py-1 bg-white/5 text-white/60 text-xs border border-white/10"
+              className="px-3 py-1 bg-white/5 text-white/60 text-xs rounded-lg border border-white/10"
             >
               {tech}
             </span>
