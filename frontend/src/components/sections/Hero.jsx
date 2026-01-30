@@ -132,7 +132,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen bg-[#08080C] overflow-hidden">
+    <section className="relative min-h-screen bg-[#0F0F14] overflow-hidden">
       {/* Particle Field Background */}
       <ParticleField />
       
