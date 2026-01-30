@@ -96,7 +96,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${profileData.email}`}
-                  className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-2"
+                  className="text-white/50 hover:text-[#A7F3D0] text-sm transition-colors duration-300 flex items-center gap-2"
                 >
                   <Mail size={14} />
                   {profileData.email}
@@ -105,7 +105,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`tel:${profileData.phone}`}
-                  className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-2"
+                  className="text-white/50 hover:text-[#A7F3D0] text-sm transition-colors duration-300 flex items-center gap-2"
                 >
                   <Phone size={14} />
                   {profileData.phone}
