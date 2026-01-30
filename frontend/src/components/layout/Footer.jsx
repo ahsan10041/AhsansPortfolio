@@ -79,7 +79,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-1 group"
+                    className="text-white/50 hover:text-[#A7F3D0] text-sm transition-colors duration-300 flex items-center gap-1 group"
                   >
                     {link.label}
                     <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
