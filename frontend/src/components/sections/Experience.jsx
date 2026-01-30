@@ -135,7 +135,7 @@ const Experience = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">05. DATA STREAM</p>
+          <p className="text-[#6366F1] font-mono text-sm tracking-wider mb-4">05. DATA STREAM</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Experience <span className="gradient-text-aurora">Timeline</span>
           </h2>
