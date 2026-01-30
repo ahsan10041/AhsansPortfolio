@@ -145,7 +145,7 @@ const Header = () => {
                   <Mail size={24} />
                 </a>
               </div>
-            </motion.button>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
