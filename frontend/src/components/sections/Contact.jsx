@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Send, Mail, Phone, MapPin, Github, Linkedin, Check, Loader2 } from 'lucide-react';
+import { Send, Mail, Phone, MapPin, Github, Linkedin, Check, Loader2, AlertCircle } from 'lucide-react';
 import { profileData } from '../../data/mock';
 
 const Contact = () => {
@@ -22,12 +22,34 @@ const Contact = () => {
     e.preventDefault();
     setStatus('sending');
     
-    // Simulate form submission (MOCK)
-    setTimeout(() => {
-      setStatus('success');
-      setFormState({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setStatus('idle'), 3000);
-    }, 1500);
+    try {
+      // Send to backend API
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject,
+          message: formState.message,
+          to_email: profileData.email
+        })
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        setFormState({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 4000);
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
 
   const contactInfo = [
@@ -37,10 +59,10 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative py-32 bg-black overflow-hidden">
+    <section id="contact" className="relative py-32 bg-[#08080C] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#00FFD1]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#4F46E5]/5 rounded-full blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8" ref={ref}>
         {/* Header */}
@@ -50,9 +72,9 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-[#00FFD1] font-mono text-sm tracking-wider mb-4">05. CONNECT</p>
+          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">05. CONNECT</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Let's Build <span className="text-[#00FFD1]">Together</span>
+            Let's Build <span className="gradient-text-aurora">Together</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             Have a project in mind or want to discuss opportunities? 
@@ -78,20 +100,20 @@ const Contact = () => {
                 {item.href ? (
                   <a
                     href={item.href}
-                    className="group flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5 hover:border-[#00FFD1]/30 hover:bg-[#00FFD1]/[0.02] transition-all duration-300"
+                    className="group flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5 hover:border-[#4F46E5]/30 hover:bg-[#4F46E5]/[0.02] transition-all duration-300"
                   >
-                    <div className="w-12 h-12 flex items-center justify-center bg-[#00FFD1]/10 border border-[#00FFD1]/20 group-hover:bg-[#00FFD1]/20 transition-colors">
-                      <item.icon size={20} className="text-[#00FFD1]" />
+                    <div className="w-12 h-12 flex items-center justify-center bg-[#4F46E5]/10 border border-[#4F46E5]/20 group-hover:bg-[#4F46E5]/20 transition-colors">
+                      <item.icon size={20} className="text-[#D1FAE5]" />
                     </div>
                     <div>
                       <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-1">{item.label}</p>
-                      <p className="text-white group-hover:text-[#00FFD1] transition-colors">{item.value}</p>
+                      <p className="text-white group-hover:text-[#D1FAE5] transition-colors">{item.value}</p>
                     </div>
                   </a>
                 ) : (
                   <div className="flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5">
-                    <div className="w-12 h-12 flex items-center justify-center bg-[#00FFD1]/10 border border-[#00FFD1]/20">
-                      <item.icon size={20} className="text-[#00FFD1]" />
+                    <div className="w-12 h-12 flex items-center justify-center bg-[#4F46E5]/10 border border-[#4F46E5]/20">
+                      <item.icon size={20} className="text-[#D1FAE5]" />
                     </div>
                     <div>
                       <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-1">{item.label}</p>
@@ -115,7 +137,7 @@ const Contact = () => {
                   href={profileData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#00FFD1]/50 hover:bg-[#00FFD1]/10 transition-all duration-300"
+                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
                   whileHover={{ y: -2 }}
                 >
                   <Github size={20} className="text-white/70" />
@@ -124,7 +146,7 @@ const Contact = () => {
                   href={profileData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#00FFD1]/50 hover:bg-[#00FFD1]/10 transition-all duration-300"
+                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
                   whileHover={{ y: -2 }}
                 >
                   <Linkedin size={20} className="text-white/70" />
@@ -150,7 +172,7 @@ const Contact = () => {
                     value={formState.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#00FFD1]/50 focus:bg-[#00FFD1]/[0.02] focus:outline-none transition-all duration-300"
+                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300"
                     placeholder="Your name"
                   />
                 </div>
@@ -162,7 +184,7 @@ const Contact = () => {
                     value={formState.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#00FFD1]/50 focus:bg-[#00FFD1]/[0.02] focus:outline-none transition-all duration-300"
+                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -176,7 +198,7 @@ const Contact = () => {
                   value={formState.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#00FFD1]/50 focus:bg-[#00FFD1]/[0.02] focus:outline-none transition-all duration-300"
+                  className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300"
                   placeholder="What's this about?"
                 />
               </div>
@@ -189,7 +211,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#00FFD1]/50 focus:bg-[#00FFD1]/[0.02] focus:outline-none transition-all duration-300 resize-none"
+                  className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300 resize-none"
                   placeholder="Tell me about your project or idea..."
                 />
               </div>
@@ -197,9 +219,15 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={status === 'sending'}
-                className="group w-full flex items-center justify-center gap-3 px-8 py-4 bg-[#00FFD1] text-black font-medium hover:bg-[#00FFD1]/10 hover:text-[#00FFD1] border border-[#00FFD1] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.99 }}
+                className={`group w-full flex items-center justify-center gap-3 px-8 py-4 font-medium border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${
+                  status === 'success' 
+                    ? 'bg-[#D1FAE5]/20 text-[#D1FAE5] border-[#D1FAE5]/30' 
+                    : status === 'error'
+                    ? 'bg-red-500/20 text-red-400 border-red-500/30'
+                    : 'bg-[#4F46E5] text-white hover:bg-[#4F46E5]/20 border-[#4F46E5]'
+                }`}
+                whileHover={{ scale: status === 'idle' ? 1.01 : 1 }}
+                whileTap={{ scale: status === 'idle' ? 0.99 : 1 }}
               >
                 {status === 'idle' && (
                   <>
@@ -215,16 +243,17 @@ const Contact = () => {
                 )}
                 {status === 'success' && (
                   <>
-                    Message Sent!
+                    Message Sent Successfully!
                     <Check size={18} />
                   </>
                 )}
+                {status === 'error' && (
+                  <>
+                    Failed to Send - Try Again
+                    <AlertCircle size={18} />
+                  </>
+                )}
               </motion.button>
-
-              {/* Note about mock */}
-              <p className="text-center text-white/30 text-xs font-mono">
-                * Form submission is currently mocked for demo purposes
-              </p>
             </form>
           </motion.div>
         </div>

@@ -1,4 +1,4 @@
-/* Ahsan Ali Portfolio - Cyber Deepsea Theme */
+/* Ahsan Ali Portfolio - Abyssal Aurora Theme */
 
 /* Remove default centering */
 .App {
@@ -34,7 +34,7 @@ button:focus {
 
 /* Selection color */
 ::selection {
-  background: rgba(0, 255, 209, 0.3);
+  background: rgba(79, 70, 229, 0.4);
   color: #ffffff;
 }
 
@@ -47,4 +47,9 @@ img {
 /* Spline container fix */
 canvas {
   display: block;
+}
+
+/* Radial gradient background */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--tw-gradient-from), var(--tw-gradient-to));
 }
