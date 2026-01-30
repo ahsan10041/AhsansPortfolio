@@ -15,21 +15,49 @@ export const profileData = {
 };
 
 export const skills = [
+  // Programming Languages
   { name: "Python", level: 95, category: "languages" },
   { name: "Java", level: 92, category: "languages" },
   { name: "C++", level: 85, category: "languages" },
   { name: "JavaScript", level: 88, category: "languages" },
+  { name: "HTML/CSS", level: 90, category: "languages" },
+  
+  // ML / AI
+  { name: "TensorFlow", level: 88, category: "ml" },
+  { name: "PyTorch", level: 86, category: "ml" },
+  { name: "Keras", level: 88, category: "ml" },
   { name: "CNNs", level: 90, category: "ml" },
   { name: "Transfer Learning", level: 88, category: "ml" },
-  { name: "Model Evaluation", level: 85, category: "ml" },
+  { name: "Computer Vision", level: 85, category: "ml" },
+  { name: "OpenCV", level: 85, category: "ml" },
+  { name: "Deep Learning", level: 86, category: "ml" },
+  { name: "NLP", level: 80, category: "ml" },
+  { name: "Data Augmentation", level: 85, category: "ml" },
+  { name: "Model Evaluation", level: 88, category: "ml" },
+  
+  // Backend
   { name: "Spring Boot", level: 88, category: "backend" },
   { name: "REST APIs", level: 92, category: "backend" },
-  { name: "System Modeling", level: 85, category: "backend" },
+  { name: "System Design", level: 82, category: "backend" },
+  { name: "JavaFX", level: 80, category: "backend" },
+  { name: "Streamlit", level: 78, category: "backend" },
+  
+  // Data & Databases
   { name: "PostgreSQL", level: 88, category: "data" },
+  { name: "MySQL", level: 86, category: "data" },
   { name: "MongoDB", level: 85, category: "data" },
+  { name: "NumPy", level: 90, category: "data" },
+  { name: "Pandas", level: 88, category: "data" },
+  { name: "SQL", level: 90, category: "data" },
+  
+  // DevOps & Tools
+  { name: "Git", level: 92, category: "devops" },
   { name: "Docker", level: 82, category: "devops" },
-  { name: "Git", level: 90, category: "devops" },
-  { name: "CI/CD", level: 75, category: "devops" }
+  { name: "CI/CD", level: 78, category: "devops" },
+  { name: "Maven", level: 80, category: "devops" },
+  { name: "JUnit", level: 82, category: "devops" },
+  { name: "Selenium", level: 75, category: "devops" },
+  { name: "Agile/Scrum", level: 88, category: "devops" }
 ];
 
 export const skillCategories = [
