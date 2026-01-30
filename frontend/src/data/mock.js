@@ -1,39 +1,43 @@
-// Mock data for Ahsan Ali's Portfolio
-// Source: LinkedIn Profile & Resume Documents
+// Real data from Ahsan Ali's Resume
+// Source: Ahsan_resume_.pdf
 
 export const profileData = {
   name: "Ahsan Ali",
   title: "Software Engineer & ML Specialist",
-  tagline: "MSc Computer Science @ Sapienza | Backend & AI Engineer",
+  tagline: "MSc Computer Science @ Sapienza | Full-Stack & AI Engineer",
   location: "Rome, Italy",
   email: "ahsan10041@gmail.com",
   phone: "+393935139789",
   linkedin: "https://www.linkedin.com/in/ahsanq41/",
   github: "https://github.com/ahsan10041",
-  bio: "MSc Computer Science student at Sapienza University of Rome with expertise in machine learning, data science, and software engineering. Building intelligent systems at the intersection of deep learning and scalable backend architectures."
+  resumePath: "/assets/Ahsan_resume.pdf",
+  bio: "MSc Computer Science student at Sapienza University of Rome with a strong foundation in software engineering, system design, and applied machine learning. Highly driven, analytical, and motivated to simplify complex systems while delivering reliable, scalable solutions."
 };
 
 export const skills = [
   { name: "Python", level: 95, category: "languages" },
-  { name: "Java", level: 90, category: "languages" },
-  { name: "PyTorch", level: 88, category: "ml" },
-  { name: "TensorFlow", level: 85, category: "ml" },
-  { name: "Spring Boot", level: 82, category: "backend" },
-  { name: "SQL", level: 85, category: "data" },
-  { name: "OpenCV", level: 80, category: "ml" },
-  { name: "Docker", level: 75, category: "devops" },
-  { name: "MongoDB", level: 78, category: "data" },
-  { name: "REST APIs", level: 88, category: "backend" },
-  { name: "CNNs", level: 85, category: "ml" },
-  { name: "Transfer Learning", level: 82, category: "ml" }
+  { name: "Java", level: 92, category: "languages" },
+  { name: "C++", level: 85, category: "languages" },
+  { name: "JavaScript", level: 88, category: "languages" },
+  { name: "CNNs", level: 90, category: "ml" },
+  { name: "Transfer Learning", level: 88, category: "ml" },
+  { name: "Model Evaluation", level: 85, category: "ml" },
+  { name: "Spring Boot", level: 88, category: "backend" },
+  { name: "REST APIs", level: 92, category: "backend" },
+  { name: "System Modeling", level: 85, category: "backend" },
+  { name: "PostgreSQL", level: 88, category: "data" },
+  { name: "MongoDB", level: 85, category: "data" },
+  { name: "Docker", level: 82, category: "devops" },
+  { name: "Git", level: 90, category: "devops" },
+  { name: "CI/CD", level: 75, category: "devops" }
 ];
 
 export const skillCategories = [
-  { id: "languages", name: "Languages", color: "#00FFD1" },
-  { id: "ml", name: "ML / AI", color: "#00FF88" },
-  { id: "backend", name: "Backend", color: "#00D4FF" },
-  { id: "data", name: "Data", color: "#FF00D4" },
-  { id: "devops", name: "DevOps", color: "#FFD100" }
+  { id: "languages", name: "Languages", color: "#4F46E5" },
+  { id: "ml", name: "ML / AI", color: "#D1FAE5" },
+  { id: "backend", name: "Backend", color: "#818CF8" },
+  { id: "data", name: "Data", color: "#A5B4FC" },
+  { id: "devops", name: "DevOps", color: "#C4B5FD" }
 ];
 
 export const projects = [
@@ -42,11 +46,11 @@ export const projects = [
     title: "Cotton Plant Disease Classification",
     shortTitle: "Disease AI",
     description: "Multi-class image classification system using ResNet50 transfer learning for detecting 6 types of cotton plant diseases.",
-    problem: "Agricultural losses due to undetected plant diseases cost billions annually. Early detection is crucial for crop protection.",
-    solution: "Developed CNN-based classifier with ResNet50 backbone, achieving ~80% validation accuracy on 4,800+ augmented images.",
-    models: ["ResNet50", "Transfer Learning", "CNNs"],
-    tech: ["Python", "TensorFlow", "Keras", "OpenCV"],
-    metrics: ["80% Accuracy", "4,800 Images", "6 Classes"],
+    problem: "Agricultural losses due to undetected plant diseases cost billions annually. Manual inspection is time-consuming and requires expert knowledge. Early automated detection is crucial for crop protection and yield optimization.",
+    solution: "Developed a CNN-based classifier with ResNet50 backbone. Curated and augmented ~4,800 RGB images from Kaggle. Applied feature extraction and fine-tuning techniques to achieve robust classification across 6 disease classes.",
+    models: ["ResNet50", "Transfer Learning", "CNNs", "Data Augmentation"],
+    tech: ["Python", "TensorFlow", "Keras", "OpenCV", "NumPy"],
+    metrics: ["~80% Validation Accuracy", "4,800 Images", "6 Classes", "Precision/Recall/F1 Evaluated"],
     github: "https://github.com/ahsan10041",
     category: "Computer Vision"
   },
@@ -55,64 +59,24 @@ export const projects = [
     title: "Automated Car Damage Assessment",
     shortTitle: "Damage AI",
     description: "Multi-stage deep learning pipeline for car validation, damage detection, localization, and severity estimation.",
-    problem: "Insurance claims require manual damage assessment which is time-consuming and prone to human error.",
-    solution: "Implemented modular CNN classifiers using VGG16 transfer learning for automated multi-stage damage analysis.",
-    models: ["VGG16", "CNNs", "Multi-stage Pipeline"],
-    tech: ["Python", "PyTorch", "OpenCV"],
-    metrics: ["4-Stage Pipeline", "Real-time Detection"],
+    problem: "Insurance claims require manual damage assessment which is time-consuming, subjective, and prone to human error. This delays claim processing and increases operational costs for insurance companies.",
+    solution: "Designed a multi-stage deep learning pipeline with modular CNN classifiers. Implemented VGG16 transfer learning for each stage: car validation, damage detection, damage localization, and severity estimation.",
+    models: ["VGG16", "CNNs", "Transfer Learning", "Multi-stage Pipeline"],
+    tech: ["Python", "PyTorch", "OpenCV", "PIL"],
+    metrics: ["4-Stage Pipeline", "Real-time Detection", "Modular Architecture"],
     github: "https://github.com/ahsan10041",
     category: "Computer Vision"
   },
   {
     id: 3,
-    title: "Face Anti-Spoofing Detection",
-    shortTitle: "Spoof Guard",
-    description: "Vision-based system to detect spoofing attacks in face recognition scenarios for enhanced security.",
-    problem: "Face recognition systems are vulnerable to spoofing attacks using photos or videos.",
-    solution: "Developing deep learning model to distinguish real faces from printed photos and screen displays.",
-    models: ["CNNs", "Liveness Detection"],
-    tech: ["Python", "PyTorch", "OpenCV"],
-    metrics: ["Real-time", "Multi-attack Detection"],
-    github: "https://github.com/ahsan10041",
-    category: "Computer Vision",
-    status: "In Progress"
-  },
-  {
-    id: 4,
     title: "UML ↔ SQL Transformation Tool",
     shortTitle: "Model Transform",
-    description: "Bidirectional model-to-model transformation system converting UML class diagrams to normalized SQL schemas.",
-    problem: "Manual conversion between UML diagrams and database schemas is error-prone and time-consuming.",
-    solution: "Built parser for XMI 2.1 with reverse engineering capabilities ensuring round-trip consistency.",
-    models: ["Parser", "Model Transformation"],
-    tech: ["Python", "XMI", "SQL", "DDL"],
-    metrics: ["Bidirectional", "Round-trip Consistent"],
-    github: "https://github.com/ahsan10041",
-    category: "Software Engineering"
-  },
-  {
-    id: 5,
-    title: "NLP-Wizards AI Chatbot",
-    shortTitle: "NLP Bot",
-    description: "AI-powered chatbot with optimized LLM integration, improving response latency by 20%.",
-    problem: "Slow response times in chatbots lead to poor user experience and abandonment.",
-    solution: "Led 4-member team using Agile practices to identify and fix LLM integration bottleneck.",
-    models: ["LLM", "NLP", "Optimization"],
-    tech: ["Python", "LLM APIs", "Agile"],
-    metrics: ["20% Faster", "Team Lead"],
-    github: "https://github.com/ahsan10041",
-    category: "NLP"
-  },
-  {
-    id: 6,
-    title: "Bishop Swap Puzzle Game",
-    shortTitle: "Puzzle Game",
-    description: "Challenging puzzle game with JavaFX UI and JSON-based score persistence.",
-    problem: "Create an engaging puzzle game with rich user experience and data persistence.",
-    solution: "Implemented OOP design patterns with JavaFX framework and JSON storage.",
-    models: ["OOP", "Design Patterns"],
-    tech: ["Java", "JavaFX", "JSON"],
-    metrics: ["Rich UI", "Score Tracking"],
+    description: "Bidirectional model-to-model transformation system converting UML class diagrams to normalized SQL schemas and back.",
+    problem: "Manual conversion between UML diagrams and database schemas is error-prone, time-consuming, and often results in inconsistencies. Round-trip engineering is particularly challenging to maintain.",
+    solution: "Built a bidirectional parser for XMI 2.1 format. Implemented forward transformation to generate normalized SQL schemas and executable DDL. Created reverse engineering capability from SQL back to UML with structural consistency.",
+    models: ["Model Transformation", "Parser Design", "Schema Normalization"],
+    tech: ["Python", "XMI 2.1", "SQL", "DDL", "Software Engineering"],
+    metrics: ["Bidirectional", "Round-trip Consistent", "XMI 2.1 Compliant"],
     github: "https://github.com/ahsan10041",
     category: "Software Engineering"
   }
@@ -128,10 +92,10 @@ export const experience = [
     description: "Developed responsive web components and integrated APIs for production systems.",
     highlights: [
       "Built responsive web components using HTML, CSS, and JavaScript",
-      "Integrated APIs and optimized database interactions",
-      "Adapted quickly to new frameworks in production environment"
+      "Integrated APIs and optimized database interactions for improved performance",
+      "Adapted quickly to new frameworks in a production-oriented environment"
     ],
-    tech: ["HTML", "CSS", "JavaScript", "APIs"]
+    tech: ["HTML", "CSS", "JavaScript", "REST APIs"]
   },
   {
     id: 2,
@@ -141,39 +105,11 @@ export const experience = [
     period: "Jun 2023 - Aug 2023",
     description: "Built backend features using Java and Spring Boot with clean architecture principles.",
     highlights: [
-      "Built backend features using Java and Spring Boot",
-      "Debugged and optimized application logic for performance",
-      "Participated in daily Scrum meetings and sprint delivery"
+      "Built backend features using Java and Spring Boot with clean architecture",
+      "Debugged and optimized application logic for performance and reliability",
+      "Participated in daily Scrum meetings and sprint-based delivery"
     ],
-    tech: ["Java", "Spring Boot", "REST APIs", "Agile"]
-  },
-  {
-    id: 3,
-    role: "Student Ambassador",
-    company: "University of Debrecen",
-    location: "Hungary",
-    period: "Aug 2023 - Jul 2024",
-    description: "Represented the university and supported international student community.",
-    highlights: [
-      "Represented university at international events",
-      "Mentored incoming international students",
-      "Organized community building activities"
-    ],
-    tech: ["Leadership", "Communication", "Event Management"]
-  },
-  {
-    id: 4,
-    role: "Mental Health Officer",
-    company: "International Student Union",
-    location: "Debrecen, Hungary",
-    period: "Oct 2023 - Jun 2024",
-    description: "Supported mental health initiatives and organized social events for international students.",
-    highlights: [
-      "Organized social events for international students",
-      "Provided peer support and resources",
-      "Promoted mental health awareness"
-    ],
-    tech: ["Leadership", "Event Planning", "Counseling"]
+    tech: ["Java", "Spring Boot", "REST APIs", "Agile/Scrum"]
   }
 ];
 
@@ -191,12 +127,6 @@ export const education = [
     scholarship: "Stipendium Hungaricum Scholarship",
     courses: ["Software Engineering", "Data Structures & Algorithms", "Databases", "Operating Systems"]
   }
-];
-
-export const certifications = [
-  "Cisco Certified Support Technician - Cybersecurity",
-  "IT Specialist - Cybersecurity",
-  "Spring Boot For Beginners"
 ];
 
 export const awards = [
