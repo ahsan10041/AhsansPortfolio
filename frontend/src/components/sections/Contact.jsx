@@ -59,10 +59,10 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative py-32 bg-[#08080C] overflow-hidden">
+    <section id="contact" className="relative py-28 bg-[#0F0F14] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#4F46E5]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#6366F1]/5 rounded-full blur-[100px]" />
 
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8" ref={ref}>
         {/* Header */}
