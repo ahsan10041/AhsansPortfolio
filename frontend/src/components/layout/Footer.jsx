@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import AnimatedLogo from './AnimatedLogo';
 import { profileData } from '../../data/mock';
 
 const Footer = () => {
@@ -22,9 +23,9 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-black border-t border-white/5">
+    <footer className="relative bg-[#08080C] border-t border-white/5">
       {/* Grid Pattern */}
-      <div className="absolute inset-0 grid-pattern opacity-30" />
+      <div className="absolute inset-0 grid-pattern opacity-20" />
       
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
@@ -32,12 +33,10 @@ const Footer = () => {
           <div className="md:col-span-2">
             <motion.a
               href="#"
-              className="inline-block font-mono text-2xl font-bold tracking-tight mb-4"
+              className="inline-block w-20 h-12 mb-4"
               whileHover={{ scale: 1.05 }}
             >
-              <span className="text-[#00FFD1]">&lt;</span>
-              <span className="text-white">Ahsan Ali</span>
-              <span className="text-[#00FFD1]">/&gt;</span>
+              <AnimatedLogo />
             </motion.a>
             <p className="text-white/50 text-sm leading-relaxed max-w-md mb-6">
               Software Engineer & ML Specialist crafting intelligent systems at the intersection of 
@@ -48,7 +47,7 @@ const Footer = () => {
                 href={profileData.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#00FFD1]/50 hover:bg-[#00FFD1]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Github size={18} className="text-white/70" />
@@ -57,14 +56,14 @@ const Footer = () => {
                 href={profileData.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#00FFD1]/50 hover:bg-[#00FFD1]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Linkedin size={18} className="text-white/70" />
               </motion.a>
               <motion.a
                 href={`mailto:${profileData.email}`}
-                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#00FFD1]/50 hover:bg-[#00FFD1]/10 transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
                 whileHover={{ y: -2 }}
               >
                 <Mail size={18} className="text-white/70" />
@@ -80,7 +79,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-white/50 hover:text-[#00FFD1] text-sm transition-colors duration-300 flex items-center gap-1 group"
+                    className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-1 group"
                   >
                     {link.label}
                     <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -97,7 +96,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${profileData.email}`}
-                  className="text-white/50 hover:text-[#00FFD1] text-sm transition-colors duration-300 flex items-center gap-2"
+                  className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-2"
                 >
                   <Mail size={14} />
                   {profileData.email}
@@ -106,7 +105,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`tel:${profileData.phone}`}
-                  className="text-white/50 hover:text-[#00FFD1] text-sm transition-colors duration-300 flex items-center gap-2"
+                  className="text-white/50 hover:text-[#D1FAE5] text-sm transition-colors duration-300 flex items-center gap-2"
                 >
                   <Phone size={14} />
                   {profileData.phone}
@@ -128,7 +127,7 @@ const Footer = () => {
             © {currentYear} Ahsan Ali. All rights reserved.
           </p>
           <p className="text-white/30 text-xs font-mono">
-            Built with <span className="text-[#00FFD1]">React</span> + <span className="text-[#00FF88]">Framer Motion</span>
+            Crafted with <span className="text-[#4F46E5]">precision</span> & <span className="text-[#D1FAE5]">passion</span>
           </p>
         </div>
       </div>
