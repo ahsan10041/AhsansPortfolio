@@ -49,6 +49,11 @@ canvas {
   display: block;
 }
 
+/* Hide external branding badge */
+#emergent-badge {
+  display: none !important;
+}
+
 /* Radial gradient background */
 .bg-gradient-radial {
   background: radial-gradient(ellipse at center, var(--tw-gradient-from), var(--tw-gradient-to));
