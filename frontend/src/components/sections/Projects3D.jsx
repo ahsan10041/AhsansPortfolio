@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, useInView, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, X, Cpu, Code2, Eye, Brain, GripHorizontal } from 'lucide-react';
 import { projects } from '../../data/mock';
 
@@ -9,13 +9,12 @@ const categoryIcons = {
   'NLP': Brain
 };
 
-// 3D Perspective Card
-const ProjectCard3D = ({ project, index, onClick, dragX }) => {
+// 3D Project Card with rounded borders
+const ProjectCard3D = ({ project, index, onClick }) => {
   const Icon = categoryIcons[project.category] || Cpu;
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
   
-  // Mouse position for tilt effect
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   
   const handleMouseMove = (e) => {
@@ -34,9 +33,9 @@ const ProjectCard3D = ({ project, index, onClick, dragX }) => {
   return (
     <motion.div
       ref={cardRef}
-      className="flex-shrink-0 w-[380px] md:w-[420px] cursor-pointer select-none"
-      style={{ perspective: '1500px' }}
-      initial={{ opacity: 0, y: 50 }}
+      className="flex-shrink-0 w-[360px] md:w-[400px] cursor-pointer select-none"
+      style={{ perspective: '1200px' }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
@@ -49,133 +48,92 @@ const ProjectCard3D = ({ project, index, onClick, dragX }) => {
         className="relative h-full"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{
-          rotateY: isHovered ? mousePos.x * 15 : 0,
-          rotateX: isHovered ? -mousePos.y * 10 : 0,
-          z: isHovered ? 50 : 0
+          rotateY: isHovered ? mousePos.x * 8 : 0,
+          rotateX: isHovered ? -mousePos.y * 5 : 0,
         }}
-        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       >
         {/* Main Card */}
         <div 
-          className={`relative p-8 h-full transition-all duration-500 border backdrop-blur-sm ${
+          className={`relative p-7 h-full rounded-2xl border backdrop-blur-sm transition-all duration-400 ${
             isHovered 
-              ? 'bg-[#4F46E5]/15 border-[#4F46E5]/50' 
-              : 'bg-[#0D0D12] border-white/5'
+              ? 'bg-[#1E1E2A] border-[#6366F1]/50 shadow-xl shadow-[#6366F1]/10' 
+              : 'bg-[#1A1A24] border-white/10'
           }`}
         >
-          {/* Top Glowing Edge */}
-          <motion.div
-            className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#4F46E5] to-transparent"
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: isHovered ? 1 : 0, opacity: isHovered ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-          />
+          {/* Top Accent Line */}
+          <div className={`absolute top-0 left-6 right-6 h-1 rounded-b-full bg-gradient-to-r from-[#6366F1] to-[#A7F3D0] transition-opacity duration-400 ${
+            isHovered ? 'opacity-100' : 'opacity-0'
+          }`} />
           
-          {/* Floating Icon - 3D layered */}
-          <motion.div
-            className={`relative w-16 h-16 flex items-center justify-center mb-6 border transition-all duration-300 ${
+          {/* Header with Icon and Category */}
+          <div className="flex items-center justify-between mb-5">
+            <div className={`w-12 h-12 flex items-center justify-center rounded-xl border transition-all duration-300 ${
               isHovered 
-                ? 'bg-[#4F46E5]/30 border-[#4F46E5]/50' 
+                ? 'bg-[#6366F1]/20 border-[#6366F1]/40' 
                 : 'bg-white/5 border-white/10'
-            }`}
-            style={{ transform: 'translateZ(40px)' }}
-            animate={{ rotateY: isHovered ? 15 : 0 }}
-          >
-            <Icon size={32} className={isHovered ? 'text-[#D1FAE5]' : 'text-[#4F46E5]'} />
-            
-            {/* Icon Glow */}
-            {isHovered && (
-              <div className="absolute inset-0 bg-[#4F46E5]/30 blur-xl -z-10" />
-            )}
-          </motion.div>
-
-          {/* Category Tag */}
-          <motion.span 
-            className="inline-block px-3 py-1 bg-white/5 text-white/40 text-xs font-mono uppercase tracking-wider mb-4 border border-white/10"
-            style={{ transform: 'translateZ(30px)' }}
-          >
-            {project.category}
-          </motion.span>
+            }`}>
+              <Icon size={24} className={isHovered ? 'text-[#A7F3D0]' : 'text-[#6366F1]'} />
+            </div>
+            <span className="px-3 py-1.5 bg-white/5 rounded-full text-white/50 text-xs font-mono">
+              {project.category}
+            </span>
+          </div>
 
           {/* Title */}
-          <motion.h3 
-            className={`text-2xl font-bold mb-3 transition-colors ${
-              isHovered ? 'text-[#D1FAE5]' : 'text-white'
-            }`}
-            style={{ transform: 'translateZ(35px)' }}
-          >
+          <h3 className={`text-xl font-bold mb-3 transition-colors duration-300 ${
+            isHovered ? 'text-[#A7F3D0]' : 'text-white'
+          }`}>
             {project.title}
-          </motion.h3>
+          </h3>
 
           {/* Description */}
-          <motion.p 
-            className="text-white/60 text-sm leading-relaxed mb-6 line-clamp-3"
-            style={{ transform: 'translateZ(25px)' }}
-          >
+          <p className="text-white/60 text-sm leading-relaxed mb-5 line-clamp-3">
             {project.description}
-          </motion.p>
+          </p>
 
           {/* Tech Tags */}
-          <motion.div 
-            className="flex flex-wrap gap-2 mb-6"
-            style={{ transform: 'translateZ(20px)' }}
-          >
+          <div className="flex flex-wrap gap-2 mb-5">
             {project.models.slice(0, 3).map((model, i) => (
               <span 
                 key={i} 
-                className="px-3 py-1 bg-[#4F46E5]/10 text-[#D1FAE5] text-xs font-mono border border-[#4F46E5]/20"
+                className="px-3 py-1.5 bg-[#6366F1]/10 text-[#A7F3D0] text-xs font-mono rounded-lg border border-[#6366F1]/20"
               >
                 {model}
               </span>
             ))}
-          </motion.div>
+          </div>
 
-          {/* Metrics Preview */}
-          <motion.div 
-            className="flex items-center gap-4 pt-4 border-t border-white/5"
-            style={{ transform: 'translateZ(15px)' }}
-          >
+          {/* Metrics */}
+          <div className="flex items-center gap-4 pt-4 border-t border-white/5">
             {project.metrics.slice(0, 2).map((metric, i) => (
-              <span key={i} className="text-[#818CF8] text-xs font-mono">
+              <span key={i} className="text-[#A5B4FC] text-xs font-mono">
                 {metric}
               </span>
             ))}
-          </motion.div>
+          </div>
 
-          {/* View Details Indicator */}
+          {/* Explore Indicator */}
           <motion.div
-            className="absolute bottom-4 right-4 flex items-center gap-2 text-[#D1FAE5] text-xs font-mono"
+            className="absolute bottom-5 right-5 flex items-center gap-2 text-[#A7F3D0] text-xs font-medium"
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : 10 }}
           >
             Explore
-            <motion.div
-              animate={{ x: [0, 5, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
+            <motion.span
+              animate={{ x: [0, 4, 0] }}
+              transition={{ repeat: Infinity, duration: 1.2 }}
             >
               →
-            </motion.div>
+            </motion.span>
           </motion.div>
-
-          {/* Corner Accents */}
-          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#4F46E5]/30" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#D1FAE5]/30" />
         </div>
-
-        {/* 3D Shadow Layer */}
-        <div 
-          className="absolute inset-0 bg-[#4F46E5]/10 -z-10"
-          style={{ 
-            transform: 'translateZ(-30px) scale(0.95)',
-            filter: 'blur(20px)'
-          }}
-        />
       </motion.div>
     </motion.div>
   );
 };
 
-// Project Modal with glassmorphism
+// Project Modal
 const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
   const Icon = categoryIcons[project.category] || Cpu;
@@ -186,106 +144,103 @@ const ProjectModal = ({ project, onClose }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#08080C]/95 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0F14]/95 backdrop-blur-md"
     >
       <motion.div
-        initial={{ scale: 0.9, opacity: 0, rotateX: -10 }}
-        animate={{ scale: 1, opacity: 1, rotateX: 0 }}
-        exit={{ scale: 0.9, opacity: 0, rotateX: 10 }}
+        initial={{ scale: 0.95, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.95, opacity: 0, y: 20 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto"
-        style={{ perspective: '1500px' }}
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#1A1A24] border border-[#6366F1]/30 rounded-2xl shadow-2xl shadow-[#6366F1]/20"
       >
-        <div className="glass glow-indigo border border-[#4F46E5]/30">
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 p-2 text-white/60 hover:text-[#D1FAE5] hover:bg-white/5 transition-all z-10"
-          >
-            <X size={20} />
-          </button>
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 p-2 text-white/60 hover:text-[#A7F3D0] hover:bg-white/5 rounded-lg transition-all z-10"
+        >
+          <X size={20} />
+        </button>
 
-          {/* Header */}
-          <div className="p-8 border-b border-white/10">
-            <div className="flex items-start gap-4">
-              <div className="w-16 h-16 flex items-center justify-center bg-[#4F46E5]/20 border border-[#4F46E5]/40">
-                <Icon size={32} className="text-[#D1FAE5]" />
-              </div>
-              <div>
-                <span className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider">
-                  {project.category}
-                </span>
-                <h3 className="text-white text-2xl font-bold mt-1">{project.title}</h3>
-              </div>
+        {/* Header */}
+        <div className="p-8 border-b border-white/10">
+          <div className="flex items-start gap-4">
+            <div className="w-14 h-14 flex items-center justify-center bg-[#6366F1]/20 border border-[#6366F1]/40 rounded-xl">
+              <Icon size={28} className="text-[#A7F3D0]" />
+            </div>
+            <div>
+              <span className="text-[#6366F1] text-xs font-mono uppercase tracking-wider">
+                {project.category}
+              </span>
+              <h3 className="text-white text-2xl font-bold mt-1">{project.title}</h3>
             </div>
           </div>
+        </div>
 
-          {/* Content */}
-          <div className="p-8 space-y-8">
-            {/* Problem Statement */}
+        {/* Content */}
+        <div className="p-8 space-y-7">
+          {/* Problem Statement */}
+          <div>
+            <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Problem Statement</h4>
+            <p className="text-white/80 leading-relaxed">{project.problem}</p>
+          </div>
+
+          {/* Solution */}
+          <div>
+            <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Solution</h4>
+            <p className="text-white/80 leading-relaxed">{project.solution}</p>
+          </div>
+
+          {/* Models & Tech */}
+          <div className="grid grid-cols-2 gap-6">
             <div>
-              <h4 className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider mb-3">Problem Statement</h4>
-              <p className="text-white/80 leading-relaxed">{project.problem}</p>
-            </div>
-
-            {/* Solution */}
-            <div>
-              <h4 className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider mb-3">Solution</h4>
-              <p className="text-white/80 leading-relaxed">{project.solution}</p>
-            </div>
-
-            {/* Models & Tech */}
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <h4 className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider mb-3">ML Models</h4>
-                <div className="flex flex-wrap gap-2">
-                  {project.models.map((model, i) => (
-                    <span key={i} className="px-3 py-1.5 bg-[#4F46E5]/15 text-[#D1FAE5] text-sm font-mono border border-[#4F46E5]/30">
-                      {model}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider mb-3">Tech Stack</h4>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="px-3 py-1.5 bg-white/5 text-white/70 text-sm border border-white/10">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">ML Models</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.models.map((model, i) => (
+                  <span key={i} className="px-3 py-1.5 bg-[#6366F1]/15 text-[#A7F3D0] text-sm font-mono rounded-lg border border-[#6366F1]/30">
+                    {model}
+                  </span>
+                ))}
               </div>
             </div>
-
-            {/* Key Metrics */}
             <div>
-              <h4 className="text-[#4F46E5] text-xs font-mono uppercase tracking-wider mb-3">Key Metrics</h4>
-              <div className="flex flex-wrap gap-3">
-                {project.metrics.map((metric, i) => (
-                  <div key={i} className="px-4 py-2 bg-[#D1FAE5]/10 border border-[#D1FAE5]/20">
-                    <span className="text-[#D1FAE5] font-mono font-medium">{metric}</span>
-                  </div>
+              <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Tech Stack</h4>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((tech, i) => (
+                  <span key={i} className="px-3 py-1.5 bg-white/5 text-white/70 text-sm rounded-lg border border-white/10">
+                    {tech}
+                  </span>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Footer */}
-          <div className="p-8 pt-0">
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#4F46E5] text-white font-medium hover:bg-[#4F46E5]/20 border border-[#4F46E5] transition-all duration-300"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Github size={18} />
-              View on GitHub
-              <ExternalLink size={16} />
-            </motion.a>
+          {/* Key Metrics */}
+          <div>
+            <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Key Metrics</h4>
+            <div className="flex flex-wrap gap-3">
+              {project.metrics.map((metric, i) => (
+                <div key={i} className="px-4 py-2.5 bg-[#A7F3D0]/10 border border-[#A7F3D0]/20 rounded-lg">
+                  <span className="text-[#A7F3D0] font-mono font-medium">{metric}</span>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* Footer */}
+        <div className="p-8 pt-0">
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#6366F1] text-white font-medium rounded-xl hover:bg-[#6366F1]/80 transition-all duration-300"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <Github size={18} />
+            View on GitHub
+            <ExternalLink size={16} />
+          </motion.a>
         </div>
       </motion.div>
     </motion.div>
@@ -294,7 +249,6 @@ const ProjectModal = ({ project, onClose }) => {
 
 const Projects3D = () => {
   const [selectedProject, setSelectedProject] = useState(null);
-  const containerRef = useRef(null);
   const scrollRef = useRef(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -304,7 +258,6 @@ const Projects3D = () => {
   const [scrollLeft, setScrollLeft] = useState(0);
   const [dragDistance, setDragDistance] = useState(0);
 
-  // Drag to scroll handlers
   const handleMouseDown = (e) => {
     setIsDragging(true);
     setStartX(e.pageX - scrollRef.current.offsetLeft);
@@ -320,7 +273,7 @@ const Projects3D = () => {
     if (!isDragging) return;
     e.preventDefault();
     const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 2;
+    const walk = (x - startX) * 1.5;
     scrollRef.current.scrollLeft = scrollLeft - walk;
     setDragDistance(Math.abs(walk));
   };
@@ -329,7 +282,6 @@ const Projects3D = () => {
     setIsDragging(false);
   };
 
-  // Touch handlers for mobile
   const handleTouchStart = (e) => {
     setStartX(e.touches[0].pageX - scrollRef.current.offsetLeft);
     setScrollLeft(scrollRef.current.scrollLeft);
@@ -337,23 +289,22 @@ const Projects3D = () => {
 
   const handleTouchMove = (e) => {
     const x = e.touches[0].pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 2;
+    const walk = (x - startX) * 1.5;
     scrollRef.current.scrollLeft = scrollLeft - walk;
   };
 
   const handleCardClick = (project) => {
-    // Only open modal if not dragging significantly
     if (dragDistance < 10) {
       setSelectedProject(project);
     }
   };
 
   return (
-    <section id="projects" className="relative py-32 bg-[#08080C] overflow-hidden">
+    <section id="projects" className="relative py-28 bg-[#0F0F14] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-[#4F46E5]/5 rounded-full blur-[150px] -translate-y-1/2" />
-      <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-[#D1FAE5]/5 rounded-full blur-[100px]" />
+      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#6366F1]/5 rounded-full blur-[120px] -translate-y-1/2" />
+      <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-[#A7F3D0]/5 rounded-full blur-[100px]" />
 
       <div className="relative" ref={ref}>
         {/* Header */}
@@ -363,14 +314,14 @@ const Projects3D = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">04. PROJECT DIMENSION</p>
+            <p className="text-[#6366F1] font-mono text-sm tracking-wider mb-4">04. PROJECT SHOWCASE</p>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
                   The <span className="gradient-text-aurora">Brain</span>
                 </h2>
                 <p className="text-white/50 max-w-xl">
-                  A dimensional showcase of ML experiments and software systems. 
+                  A showcase of ML experiments and software systems. 
                   Drag to explore the neural pathways.
                 </p>
               </div>
@@ -379,26 +330,26 @@ const Projects3D = () => {
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.5 }}
-                className="flex items-center gap-2 text-white/30 text-sm font-mono"
+                transition={{ delay: 0.4 }}
+                className="flex items-center gap-2 text-white/40 text-sm"
               >
                 <GripHorizontal size={18} />
                 <span>Drag to explore</span>
-                <motion.div
-                  animate={{ x: [0, 10, 0] }}
+                <motion.span
+                  animate={{ x: [0, 8, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
                 >
                   →
-                </motion.div>
+                </motion.span>
               </motion.div>
             </div>
           </motion.div>
         </div>
 
-        {/* Draggable 3D Carousel */}
+        {/* Draggable Carousel */}
         <div
           ref={scrollRef}
-          className={`flex gap-8 px-6 lg:px-8 pb-8 overflow-x-auto scrollbar-hide ${
+          className={`flex gap-6 px-6 lg:px-8 pb-6 overflow-x-auto ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           style={{ 
@@ -429,12 +380,12 @@ const Projects3D = () => {
           <div className="flex-shrink-0 w-[calc((100vw-1280px)/2)] min-w-[20px]" />
         </div>
 
-        {/* Progress Indicator */}
+        {/* Progress Dots */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
-          className="flex justify-center mt-8"
+          transition={{ delay: 0.6 }}
+          className="flex justify-center mt-6"
         >
           <div className="flex items-center gap-2">
             {projects.map((_, index) => (
@@ -457,9 +408,8 @@ const Projects3D = () => {
         )}
       </AnimatePresence>
 
-      {/* CSS to hide scrollbar */}
       <style>{`
-        .scrollbar-hide::-webkit-scrollbar {
+        div::-webkit-scrollbar {
           display: none;
         }
       `}</style>
