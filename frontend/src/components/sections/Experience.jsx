@@ -23,9 +23,9 @@ const ExperienceCard = ({ exp, index, isLast }) => {
             initial={{ scale: 0 }}
             animate={isInView ? { scale: 1 } : {}}
             transition={{ duration: 0.4, delay: index * 0.15 + 0.2 }}
-            className="w-4 h-4 bg-[#08080C] border-2 border-[#4F46E5] z-10 relative"
+            className="w-4 h-4 bg-[#0F0F14] border-2 border-[#6366F1] rounded-sm z-10 relative"
           >
-            <div className="absolute inset-0 bg-[#4F46E5] animate-ping opacity-20" />
+            <div className="absolute inset-0 bg-[#6366F1] animate-ping opacity-20 rounded-sm" />
           </motion.div>
         </div>
         {/* Connecting Line */}
