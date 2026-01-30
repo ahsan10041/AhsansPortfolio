@@ -13,7 +13,7 @@ import './App.css';
 function App() {
   return (
     <BrowserRouter>
-      <div className="relative min-h-screen bg-[#08080C]">
+      <div className="relative min-h-screen bg-[#0F0F14]">
         <Header />
         <main>
           <Hero />
