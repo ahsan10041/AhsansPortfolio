@@ -137,7 +137,7 @@ const Contact = () => {
                   href={profileData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
+                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:border-[#6366F1]/50 hover:bg-[#6366F1]/10 transition-all duration-300"
                   whileHover={{ y: -2 }}
                 >
                   <Github size={20} className="text-white/70" />
@@ -146,7 +146,7 @@ const Contact = () => {
                   href={profileData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 hover:border-[#4F46E5]/50 hover:bg-[#4F46E5]/10 transition-all duration-300"
+                  className="w-12 h-12 flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:border-[#6366F1]/50 hover:bg-[#6366F1]/10 transition-all duration-300"
                   whileHover={{ y: -2 }}
                 >
                   <Linkedin size={20} className="text-white/70" />
