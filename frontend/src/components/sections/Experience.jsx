@@ -10,7 +10,7 @@ const ExperienceCard = ({ exp, index, isLast }) => {
   return (
     <motion.div
       ref={cardRef}
-      initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+      initial={{ opacity: 0, x: -50 }}
       animate={isInView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       className="relative flex items-start gap-8 group"
@@ -23,9 +23,9 @@ const ExperienceCard = ({ exp, index, isLast }) => {
             initial={{ scale: 0 }}
             animate={isInView ? { scale: 1 } : {}}
             transition={{ duration: 0.4, delay: index * 0.15 + 0.2 }}
-            className="w-4 h-4 bg-black border-2 border-[#00FFD1] z-10 relative"
+            className="w-4 h-4 bg-[#08080C] border-2 border-[#4F46E5] z-10 relative"
           >
-            <div className="absolute inset-0 bg-[#00FFD1] animate-ping opacity-20" />
+            <div className="absolute inset-0 bg-[#4F46E5] animate-ping opacity-20" />
           </motion.div>
         </div>
         {/* Connecting Line */}
@@ -34,31 +34,31 @@ const ExperienceCard = ({ exp, index, isLast }) => {
             initial={{ height: 0 }}
             animate={isInView ? { height: '100%' } : {}}
             transition={{ duration: 0.6, delay: index * 0.15 + 0.3 }}
-            className="w-px bg-gradient-to-b from-[#00FFD1]/50 to-transparent min-h-[120px]"
+            className="w-px bg-gradient-to-b from-[#4F46E5]/50 to-transparent min-h-[120px]"
           />
         )}
       </div>
 
       {/* Card Content */}
       <motion.div
-        className="flex-1 p-6 bg-white/[0.02] border border-white/5 hover:border-[#00FFD1]/30 hover:bg-[#00FFD1]/[0.02] transition-all duration-500 mb-8"
+        className="flex-1 p-6 bg-white/[0.02] border border-white/5 hover:border-[#4F46E5]/30 hover:bg-[#4F46E5]/[0.02] transition-all duration-500 mb-8"
         whileHover={{ x: 8, scale: 1.01 }}
       >
         {/* Period Badge */}
-        <div className="flex items-center gap-2 text-[#00FFD1] text-xs font-mono mb-4">
+        <div className="flex items-center gap-2 text-[#4F46E5] text-xs font-mono mb-4">
           <Calendar size={12} />
           {exp.period}
         </div>
 
         {/* Role */}
-        <h3 className="text-white text-xl font-semibold mb-2 group-hover:text-[#00FFD1] transition-colors">
+        <h3 className="text-white text-xl font-semibold mb-2 group-hover:text-[#D1FAE5] transition-colors">
           {exp.role}
         </h3>
 
         {/* Company & Location */}
         <div className="flex flex-wrap items-center gap-4 mb-4">
           <span className="text-white/70 font-medium flex items-center gap-2">
-            <Briefcase size={14} className="text-[#00FFD1]" />
+            <Briefcase size={14} className="text-[#4F46E5]" />
             {exp.company}
           </span>
           <span className="text-white/50 text-sm flex items-center gap-1">
@@ -76,7 +76,7 @@ const ExperienceCard = ({ exp, index, isLast }) => {
         <ul className="space-y-2 mb-4">
           {exp.highlights.map((highlight, i) => (
             <li key={i} className="flex items-start gap-2 text-white/50 text-sm">
-              <ChevronRight size={14} className="text-[#00FFD1] mt-0.5 flex-shrink-0" />
+              <ChevronRight size={14} className="text-[#D1FAE5] mt-0.5 flex-shrink-0" />
               {highlight}
             </li>
           ))}
@@ -93,9 +93,6 @@ const ExperienceCard = ({ exp, index, isLast }) => {
             </span>
           ))}
         </div>
-
-        {/* Decorative Corner */}
-        <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#00FFD1]/20 opacity-0 group-hover:opacity-100 transition-opacity" />
       </motion.div>
     </motion.div>
   );
@@ -112,7 +109,7 @@ const Experience = () => {
   const streamOpacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <section id="experience" className="relative py-32 bg-black overflow-hidden">
+    <section id="experience" className="relative py-32 bg-[#08080C] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
       
@@ -121,9 +118,9 @@ const Experience = () => {
         style={{ opacity: streamOpacity }}
         className="absolute left-[calc(50%-400px)] md:left-[calc(7%+7px)] top-0 bottom-0 w-px"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#00FFD1]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4F46E5]/20 to-transparent" />
         <motion.div
-          className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#00FFD1] to-transparent"
+          className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#4F46E5] to-transparent"
           animate={{ y: ['0%', '300%'] }}
           transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
           style={{ opacity: 0.3 }}
@@ -138,9 +135,9 @@ const Experience = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="text-[#00FFD1] font-mono text-sm tracking-wider mb-4">03. DATA STREAM</p>
+          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">03. DATA STREAM</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Experience <span className="text-[#00FFD1]">Timeline</span>
+            Experience <span className="gradient-text-aurora">Timeline</span>
           </h2>
           <p className="text-white/50 max-w-xl">
             A continuous flow of learning, building, and growing through diverse roles 

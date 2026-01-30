@@ -96,7 +96,7 @@ const SkillRadar = ({ isInView }) => {
             cy={centerY}
             r={(level / 100) * maxRadius}
             fill="none"
-            stroke="rgba(255,255,255,0.05)"
+            stroke="rgba(79, 70, 229, 0.1)"
             strokeWidth="1"
           />
         ))}
@@ -111,7 +111,7 @@ const SkillRadar = ({ isInView }) => {
               y1={centerY}
               x2={coords.x}
               y2={coords.y}
-              stroke="rgba(255,255,255,0.05)"
+              stroke="rgba(79, 70, 229, 0.1)"
               strokeWidth="1"
             />
           );
@@ -120,8 +120,8 @@ const SkillRadar = ({ isInView }) => {
         {/* Skill polygon */}
         <motion.polygon
           points={polygonPoints}
-          fill="rgba(0,255,209,0.1)"
-          stroke="#00FFD1"
+          fill="rgba(79, 70, 229, 0.15)"
+          stroke="#4F46E5"
           strokeWidth="2"
           initial={{ opacity: 0, scale: 0 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -149,7 +149,7 @@ const SkillRadar = ({ isInView }) => {
 
       {/* Labels */}
       {categories.map((cat, i) => {
-        const coords = getCoordinates(i, 120);
+        const coords = getCoordinates(i, 125);
         return (
           <motion.div
             key={i}
@@ -177,11 +177,11 @@ const Skills = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="skills" className="relative py-32 bg-black overflow-hidden">
+    <section id="skills" className="relative py-32 bg-[#08080C] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#00FFD1]/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-[#00D4FF]/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#4F46E5]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-[#D1FAE5]/5 rounded-full blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8" ref={ref}>
         {/* Header */}
@@ -191,9 +191,9 @@ const Skills = () => {
           transition={{ duration: 0.6 }}
           className="mb-16"
         >
-          <p className="text-[#00FFD1] font-mono text-sm tracking-wider mb-4">04. SKILL MATRIX</p>
+          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">04. SKILL MATRIX</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Technical <span className="text-[#00FFD1]">Arsenal</span>
+            Technical <span className="gradient-text-aurora">Arsenal</span>
           </h2>
           <p className="text-white/50 max-w-xl">
             A data-driven visualization of my skill distribution across machine learning, 
@@ -232,7 +232,7 @@ const Skills = () => {
                 transition={{ delay: 1.5 }}
               >
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-[#00FFD1] font-mono">85%</p>
+                  <p className="text-3xl font-bold text-[#D1FAE5] font-mono text-glow-mint">87%</p>
                   <p className="text-white/40 text-xs">Avg. Proficiency</p>
                 </div>
               </motion.div>
