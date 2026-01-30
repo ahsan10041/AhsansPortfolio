@@ -235,7 +235,7 @@ const Hero = () => {
                 { value: '80%', label: 'Best Accuracy' }
               ].map((stat, index) => (
                 <div key={index}>
-                  <p className="text-3xl font-bold text-[#D1FAE5] font-mono text-glow-mint">{stat.value}</p>
+                  <p className="text-3xl font-bold text-[#A7F3D0] font-mono text-glow-mint">{stat.value}</p>
                   <p className="text-white/50 text-sm mt-1">{stat.label}</p>
                 </div>
               ))}
