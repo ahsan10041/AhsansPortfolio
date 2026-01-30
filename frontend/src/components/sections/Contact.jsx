@@ -100,20 +100,20 @@ const Contact = () => {
                 {item.href ? (
                   <a
                     href={item.href}
-                    className="group flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5 hover:border-[#4F46E5]/30 hover:bg-[#4F46E5]/[0.02] transition-all duration-300"
+                    className="group flex items-start gap-4 p-5 bg-[#1A1A24] border border-white/10 rounded-xl hover:border-[#6366F1]/30 hover:bg-[#6366F1]/[0.02] transition-all duration-300"
                   >
-                    <div className="w-12 h-12 flex items-center justify-center bg-[#4F46E5]/10 border border-[#4F46E5]/20 group-hover:bg-[#4F46E5]/20 transition-colors">
-                      <item.icon size={20} className="text-[#D1FAE5]" />
+                    <div className="w-12 h-12 flex items-center justify-center bg-[#6366F1]/10 border border-[#6366F1]/20 rounded-xl group-hover:bg-[#6366F1]/20 transition-colors">
+                      <item.icon size={20} className="text-[#A7F3D0]" />
                     </div>
                     <div>
                       <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-1">{item.label}</p>
-                      <p className="text-white group-hover:text-[#D1FAE5] transition-colors">{item.value}</p>
+                      <p className="text-white group-hover:text-[#A7F3D0] transition-colors">{item.value}</p>
                     </div>
                   </a>
                 ) : (
-                  <div className="flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5">
-                    <div className="w-12 h-12 flex items-center justify-center bg-[#4F46E5]/10 border border-[#4F46E5]/20">
-                      <item.icon size={20} className="text-[#D1FAE5]" />
+                  <div className="flex items-start gap-4 p-5 bg-[#1A1A24] border border-white/10 rounded-xl">
+                    <div className="w-12 h-12 flex items-center justify-center bg-[#6366F1]/10 border border-[#6366F1]/20 rounded-xl">
+                      <item.icon size={20} className="text-[#A7F3D0]" />
                     </div>
                     <div>
                       <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-1">{item.label}</p>
