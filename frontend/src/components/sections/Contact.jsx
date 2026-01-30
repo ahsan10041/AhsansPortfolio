@@ -172,7 +172,7 @@ const Contact = () => {
                     value={formState.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300"
+                    className="w-full px-4 py-3 bg-[#1A1A24] border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-[#6366F1]/50 focus:bg-[#6366F1]/[0.02] focus:outline-none transition-all duration-300"
                     placeholder="Your name"
                   />
                 </div>
@@ -184,7 +184,7 @@ const Contact = () => {
                     value={formState.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300"
+                    className="w-full px-4 py-3 bg-[#1A1A24] border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-[#6366F1]/50 focus:bg-[#6366F1]/[0.02] focus:outline-none transition-all duration-300"
                     placeholder="your@email.com"
                   />
                 </div>
