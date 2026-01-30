@@ -118,9 +118,9 @@ const Experience = () => {
         style={{ opacity: streamOpacity }}
         className="absolute left-[calc(50%-400px)] md:left-[calc(7%+7px)] top-0 bottom-0 w-px"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4F46E5]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#6366F1]/20 to-transparent" />
         <motion.div
-          className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#4F46E5] to-transparent"
+          className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#6366F1] to-transparent"
           animate={{ y: ['0%', '300%'] }}
           transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
           style={{ opacity: 0.3 }}
