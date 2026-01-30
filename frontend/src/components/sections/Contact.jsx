@@ -72,7 +72,7 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">05. CONNECT</p>
+          <p className="text-[#4F46E5] font-mono text-sm tracking-wider mb-4">06. CONNECT</p>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Let's Build <span className="gradient-text-aurora">Together</span>
           </h2>
