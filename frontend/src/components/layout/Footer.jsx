@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import AnimatedLogo from './AnimatedLogo';
-import { profileData } from '../../data/mock';
+import { profileData } from '../../data/portfolio';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -39,8 +39,7 @@ const Footer = () => {
               <AnimatedLogo />
             </motion.a>
             <p className="text-white/50 text-sm leading-relaxed max-w-md mb-6">
-              Software Engineer & ML Specialist crafting intelligent systems at the intersection of 
-              deep learning and scalable backend architectures.
+              {profileData.summary}
             </p>
             <div className="flex items-center gap-4">
               <motion.a
@@ -104,7 +103,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href={`tel:${profileData.phone}`}
+                  href={`tel:${profileData.phoneHref}`}
                   className="text-white/50 hover:text-[#A7F3D0] text-sm transition-colors duration-300 flex items-center gap-2"
                 >
                   <Phone size={14} />
@@ -125,9 +124,6 @@ const Footer = () => {
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/30 text-sm">
             © {currentYear} Ahsan Ali. All rights reserved.
-          </p>
-          <p className="text-white/30 text-xs font-mono">
-            Crafted with <span className="text-[#6366F1]">precision</span> & <span className="text-[#A7F3D0]">passion</span>
           </p>
         </div>
       </div>

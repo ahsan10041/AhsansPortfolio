@@ -1,9 +1,13 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, X, Cpu, Code2, Eye, Brain, GripHorizontal } from 'lucide-react';
-import { projects } from '../../data/mock';
+import { ExternalLink, Github, X, Cpu, Code2, Eye, Brain, GripHorizontal, Microscope, ScanFace, Activity, Cloud } from 'lucide-react';
+import { projects } from '../../data/portfolio';
 
 const categoryIcons = {
+  'Research': Microscope,
+  'Biometrics': ScanFace,
+  'HCI': Activity,
+  'Cloud Computing': Cloud,
   'Computer Vision': Eye,
   'Software Engineering': Code2,
   'NLP': Brain
@@ -191,9 +195,9 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
 
           {/* Models & Tech */}
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">ML Models</h4>
+              <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Methods</h4>
               <div className="flex flex-wrap gap-2">
                 {project.models.map((model, i) => (
                   <span key={i} className="px-3 py-1.5 bg-[#6366F1]/15 text-[#A7F3D0] text-sm font-mono rounded-lg border border-[#6366F1]/30">
@@ -216,7 +220,7 @@ const ProjectModal = ({ project, onClose }) => {
 
           {/* Key Metrics */}
           <div>
-            <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Key Metrics</h4>
+            <h4 className="text-[#6366F1] text-xs font-mono uppercase tracking-wider mb-3">Highlights</h4>
             <div className="flex flex-wrap gap-3">
               {project.metrics.map((metric, i) => (
                 <div key={i} className="px-4 py-2.5 bg-[#A7F3D0]/10 border border-[#A7F3D0]/20 rounded-lg">
@@ -227,21 +231,22 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="p-8 pt-0">
-          <motion.a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#6366F1] text-white font-medium rounded-xl hover:bg-[#6366F1]/80 transition-all duration-300"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <Github size={18} />
-            View on GitHub
-            <ExternalLink size={16} />
-          </motion.a>
-        </div>
+        {project.github && (
+          <div className="p-8 pt-0">
+            <motion.a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#6366F1] text-white font-medium rounded-xl hover:bg-[#6366F1]/80 transition-all duration-300"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Github size={18} />
+              GitHub Profile
+              <ExternalLink size={16} />
+            </motion.a>
+          </div>
+        )}
       </motion.div>
     </motion.div>
   );
@@ -321,8 +326,8 @@ const Projects3D = () => {
                   The <span className="gradient-text-aurora">Brain</span>
                 </h2>
                 <p className="text-white/50 max-w-xl">
-                  A showcase of ML experiments and software systems. 
-                  Drag to explore the neural pathways.
+                  Research, machine learning systems, and software projects.
+                  Drag the cards and click one for details.
                 </p>
               </div>
               

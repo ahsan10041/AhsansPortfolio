@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Zap } from 'lucide-react';
-import { skills, skillCategories } from '../../data/mock';
+import { skills, skillCategories } from '../../data/portfolio';
 
 // Animated Skill Pill - Fun but not over-animated
 const SkillPill = ({ skill, index, isInView }) => {
@@ -18,52 +18,32 @@ const SkillPill = ({ skill, index, isInView }) => {
       className="group"
     >
       <motion.div
-        className="relative px-4 py-3 bg-[#1E1E2A] border border-white/10 rounded-xl cursor-default transition-colors duration-300 hover:border-[#6366F1]/40 hover:bg-[#6366F1]/5"
+        className="relative h-full px-3 py-2.5 sm:px-4 sm:py-3 bg-[#1E1E2A] border border-white/10 rounded-xl cursor-default transition-colors duration-300 hover:border-[#6366F1]/40 hover:bg-[#6366F1]/5"
         animate={{ scale: isHovered ? 1.02 : 1 }}
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+        title={category?.name}
       >
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div 
-              className="w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: category?.color }}
-            />
-            <span className="text-white font-medium text-sm">{skill.name}</span>
-          </div>
-          
-          {/* Level indicator */}
-          <div className="flex items-center gap-2">
-            <div className="w-20 h-1.5 bg-white/10 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ backgroundColor: category?.color }}
-                initial={{ width: 0 }}
-                animate={isInView ? { width: `${skill.level}%` } : {}}
-                transition={{ duration: 0.8, delay: index * 0.03 + 0.2 }}
-              />
-            </div>
-            <span 
-              className="text-xs font-mono min-w-[32px] text-right transition-colors"
-              style={{ color: isHovered ? category?.color : 'rgba(255,255,255,0.5)' }}
-            >
-              {skill.level}%
-            </span>
-          </div>
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div
+            className="w-2.5 h-2.5 flex-shrink-0 rounded-full"
+            style={{ backgroundColor: category?.color }}
+          />
+          <span className="text-white font-medium text-[13px] sm:text-sm">{skill.name}</span>
         </div>
       </motion.div>
     </motion.div>
   );
 };
 
-// Radar Chart - The "cool map" visualization
+// Radar of breadth: each axis reflects how many tools are listed in that category
 const SkillRadar = ({ isInView }) => {
-  const categories = skillCategories.map(cat => {
-    const catSkills = skills.filter(s => s.category === cat.id);
-    const avgLevel = catSkills.length > 0 
-      ? catSkills.reduce((acc, s) => acc + s.level, 0) / catSkills.length 
-      : 0;
-    return { ...cat, level: avgLevel };
-  });
+  const counts = skillCategories.map(cat => skills.filter(s => s.category === cat.id).length);
+  const maxCount = Math.max(...counts, 1);
+  const categories = skillCategories.map((cat, i) => ({
+    ...cat,
+    count: counts[i],
+    level: 35 + 65 * (counts[i] / maxCount)
+  }));
 
   const centerX = 160;
   const centerY = 160;
@@ -100,17 +80,6 @@ const SkillRadar = ({ isInView }) => {
               strokeWidth="1"
               strokeDasharray="4 4"
             />
-            {level === 100 && (
-              <text
-                x={centerX + 5}
-                y={centerY - maxRadius - 5}
-                fill="rgba(255,255,255,0.3)"
-                fontSize="10"
-                fontFamily="monospace"
-              >
-                {level}%
-              </text>
-            )}
           </g>
         ))}
 
@@ -212,7 +181,7 @@ const SkillRadar = ({ isInView }) => {
         return (
           <motion.div
             key={i}
-            className="absolute text-xs font-medium whitespace-nowrap"
+            className="absolute text-xs font-medium whitespace-nowrap text-center leading-tight"
             style={{
               left: coords.x,
               top: coords.y,
@@ -223,7 +192,8 @@ const SkillRadar = ({ isInView }) => {
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.4, delay: 0.9 + i * 0.1 }}
           >
-            {cat.name}
+            <span className="block">{cat.name}</span>
+            <span className="block text-white/40 font-mono">{cat.count}</span>
           </motion.div>
         );
       })}
@@ -236,8 +206,8 @@ const SkillRadar = ({ isInView }) => {
         transition={{ delay: 1.2 }}
       >
         <div className="text-center">
-          <p className="text-3xl font-bold text-[#A7F3D0] font-mono">87%</p>
-          <p className="text-white/40 text-xs">Average</p>
+          <p className="text-3xl font-bold text-[#A7F3D0] font-mono">{skills.length}</p>
+          <p className="text-white/40 text-xs">Technologies</p>
         </div>
       </motion.div>
     </div>
@@ -272,8 +242,8 @@ const SkillsHero = () => {
             Technical <span className="gradient-text-aurora">Arsenal</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
-            A visual map of expertise across machine learning, 
-            backend development, and data engineering.
+            The languages, frameworks, and tools I work with, from deep learning
+            to backend services and cloud infrastructure.
           </p>
         </motion.div>
 
@@ -329,7 +299,7 @@ const SkillsHero = () => {
           </motion.div>
 
           {/* Skill Pills Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3">
             {filteredSkills.map((skill, index) => (
               <SkillPill
                 key={skill.name}

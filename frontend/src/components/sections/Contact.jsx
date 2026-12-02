@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Send, Mail, Phone, MapPin, Github, Linkedin, Check, Loader2, AlertCircle } from 'lucide-react';
-import { profileData } from '../../data/mock';
+import { Send, Mail, Phone, MapPin, Github, Linkedin, Check } from 'lucide-react';
+import { profileData } from '../../data/portfolio';
 
 const Contact = () => {
   const ref = useRef(null);
@@ -12,49 +12,24 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  const [status, setStatus] = useState('idle'); // idle, sending, success, error
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     setFormState(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus('sending');
-    
-    try {
-      // Send to backend API
-      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          subject: formState.subject,
-          message: formState.message,
-          to_email: profileData.email
-        })
-      });
-
-      if (response.ok) {
-        setStatus('success');
-        setFormState({ name: '', email: '', subject: '', message: '' });
-        setTimeout(() => setStatus('idle'), 4000);
-      } else {
-        throw new Error('Failed to send message');
-      }
-    } catch (error) {
-      console.error('Contact form error:', error);
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 4000);
-    }
+    const subject = formState.subject.trim() || `Message from ${formState.name.trim()}`;
+    const body = `${formState.message.trim()}\n\n${formState.name.trim()}\n${formState.email.trim()}`;
+    window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus('opened');
+    setTimeout(() => setStatus('idle'), 5000);
   };
 
   const contactInfo = [
     { icon: Mail, label: 'Email', value: profileData.email, href: `mailto:${profileData.email}` },
-    { icon: Phone, label: 'Phone', value: profileData.phone, href: `tel:${profileData.phone}` },
+    { icon: Phone, label: 'Phone', value: profileData.phone, href: `tel:${profileData.phoneHref}` },
     { icon: MapPin, label: 'Location', value: profileData.location, href: null }
   ];
 
@@ -77,8 +52,8 @@ const Contact = () => {
             Let's Build <span className="gradient-text-aurora">Together</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
-            Have a project in mind or want to discuss opportunities? 
-            I'm always open to connecting with fellow developers and innovators.
+            Open to AI/ML and software engineering roles. Send a message below
+            or reach out directly by email or LinkedIn.
           </p>
         </motion.div>
 
@@ -212,18 +187,15 @@ const Contact = () => {
                   required
                   rows={6}
                   className="w-full px-4 py-3 bg-white/[0.02] border border-white/10 text-white placeholder-white/30 focus:border-[#4F46E5]/50 focus:bg-[#4F46E5]/[0.02] focus:outline-none transition-all duration-300 resize-none"
-                  placeholder="Tell me about your project or idea..."
+                  placeholder="Tell me about the role, project, or idea..."
                 />
               </div>
 
               <motion.button
                 type="submit"
-                disabled={status === 'sending'}
-                className={`group w-full flex items-center justify-center gap-3 px-8 py-4 font-medium rounded-xl border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${
-                  status === 'success' 
-                    ? 'bg-[#A7F3D0]/20 text-[#A7F3D0] border-[#A7F3D0]/30' 
-                    : status === 'error'
-                    ? 'bg-red-500/20 text-red-400 border-red-500/30'
+                className={`group w-full flex items-center justify-center gap-3 px-8 py-4 font-medium rounded-xl border transition-all duration-300 ${
+                  status === 'opened'
+                    ? 'bg-[#A7F3D0]/20 text-[#A7F3D0] border-[#A7F3D0]/30'
                     : 'bg-[#6366F1] text-white hover:bg-[#6366F1]/80 border-[#6366F1] shadow-lg shadow-[#6366F1]/25'
                 }`}
                 whileHover={{ scale: status === 'idle' ? 1.01 : 1 }}
@@ -235,22 +207,10 @@ const Contact = () => {
                     <Send size={18} className="group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
-                {status === 'sending' && (
+                {status === 'opened' && (
                   <>
-                    Sending...
-                    <Loader2 size={18} className="animate-spin" />
-                  </>
-                )}
-                {status === 'success' && (
-                  <>
-                    Message Sent Successfully!
+                    Opening your email app
                     <Check size={18} />
-                  </>
-                )}
-                {status === 'error' && (
-                  <>
-                    Failed to Send - Try Again
-                    <AlertCircle size={18} />
                   </>
                 )}
               </motion.button>

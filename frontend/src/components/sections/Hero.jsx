@@ -1,8 +1,8 @@
-import React, { useRef, useEffect, useMemo, useCallback, Suspense } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import Spline from '@splinetool/react-spline';
 import { ArrowDown, Download, ChevronRight, Sparkles } from 'lucide-react';
-import { profileData } from '../../data/mock';
+import SplineScene from '../common/SplineScene';
+import { profileData } from '../../data/portfolio';
 
 // Particle Field Component
 const ParticleField = () => {
@@ -195,7 +195,7 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <motion.div
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap gap-3 sm:gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2.6, duration: 0.6 }}
@@ -210,30 +210,29 @@ const Hero = () => {
                 <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </motion.button>
               
-              <motion.a
-                href={profileData.resumePath}
-                download="Ahsan_Ali_Resume.pdf"
-                className="group flex items-center gap-3 px-8 py-4 bg-white/5 text-white font-medium rounded-xl hover:bg-[#A7F3D0]/10 hover:text-[#A7F3D0] border border-white/20 hover:border-[#A7F3D0]/30 transition-all duration-300"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Download size={18} />
-                Download CV
-              </motion.a>
+              {profileData.resumes.map((resume) => (
+                <motion.a
+                  key={resume.path}
+                  href={resume.path}
+                  download={resume.fileName}
+                  className="group flex items-center gap-2 sm:gap-3 px-5 py-3 sm:px-6 sm:py-4 bg-white/5 text-white font-medium rounded-xl hover:bg-[#A7F3D0]/10 hover:text-[#A7F3D0] border border-white/20 hover:border-[#A7F3D0]/30 transition-all duration-300"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Download size={18} />
+                  {resume.shortLabel}
+                </motion.a>
+              ))}
             </motion.div>
 
             {/* Stats */}
             <motion.div
-              className="flex gap-12 mt-16 pt-8 border-t border-white/10"
+              className="flex flex-wrap gap-x-12 gap-y-6 mt-16 pt-8 border-t border-white/10"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2.8, duration: 0.6 }}
             >
-              {[
-                { value: '3+', label: 'ML Projects' },
-                { value: '2+', label: 'Years Coding' },
-                { value: '80%', label: 'Best Accuracy' }
-              ].map((stat, index) => (
+              {profileData.stats.map((stat, index) => (
                 <div key={index}>
                   <p className="text-3xl font-bold text-[#A7F3D0] font-mono text-glow-mint">{stat.value}</p>
                   <p className="text-white/50 text-sm mt-1">{stat.label}</p>
@@ -253,13 +252,7 @@ const Hero = () => {
               {/* Fresnel Glow Effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#4F46E5]/20 via-transparent to-[#D1FAE5]/10 blur-2xl rounded-full" />
               
-              <Suspense fallback={
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="w-16 h-16 border-2 border-[#4F46E5] border-t-transparent rounded-full animate-spin" />
-                </div>
-              }>
-                <Spline scene="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode" />
-              </Suspense>
+              <SplineScene scene="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode" />
             </div>
           </motion.div>
         </div>
@@ -267,13 +260,13 @@ const Hero = () => {
 
       {/* Scroll Indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:block"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 3 }}
       >
         <motion.button
-          onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => document.querySelector('#skills')?.scrollIntoView({ behavior: 'smooth' })}
           className="flex flex-col items-center gap-2 text-white/40 hover:text-[#D1FAE5] transition-colors"
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}

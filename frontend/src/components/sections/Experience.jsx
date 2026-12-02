@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { Briefcase, Calendar, MapPin, ChevronRight } from 'lucide-react';
-import { experience } from '../../data/mock';
+import { experience } from '../../data/portfolio';
 
 const ExperienceCard = ({ exp, index, isLast }) => {
   const cardRef = useRef(null);
@@ -140,8 +140,8 @@ const Experience = () => {
             Experience <span className="gradient-text-aurora">Timeline</span>
           </h2>
           <p className="text-white/50 max-w-xl">
-            A continuous flow of learning, building, and growing through diverse roles 
-            and challenging environments.
+            Backend, web, and software engineering roles, all with remote,
+            distributed teams.
           </p>
         </motion.div>
 

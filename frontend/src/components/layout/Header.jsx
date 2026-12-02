@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github, Linkedin, Download } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Download, ChevronDown } from 'lucide-react';
 import AnimatedLogo from './AnimatedLogo';
-import { profileData } from '../../data/mock';
+import { profileData } from '../../data/portfolio';
 
 const navItems = [
   { label: 'Skills', href: '#skills' },
@@ -15,6 +15,8 @@ const navItems = [
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isResumeMenuOpen, setIsResumeMenuOpen] = useState(false);
+  const resumeMenuRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +25,24 @@ const Header = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isResumeMenuOpen) return undefined;
+    const handlePointerDown = (e) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(e.target)) {
+        setIsResumeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsResumeMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isResumeMenuOpen]);
 
   const scrollToSection = (href) => {
     const element = document.querySelector(href);
@@ -96,19 +116,53 @@ const Header = () => {
               >
                 <Linkedin size={18} />
               </motion.a>
-              <motion.a
-                href={profileData.resumePath}
-                download="Ahsan_Ali_Resume.pdf"
-                className="ml-2 px-5 py-2 bg-[#4F46E5] text-white font-medium text-sm hover:bg-[#4F46E5]/20 hover:text-[#D1FAE5] border border-[#4F46E5] transition-all duration-300 flex items-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <motion.div
+                ref={resumeMenuRef}
+                className="relative ml-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2.2 }}
               >
-                <Download size={16} />
-                Resume
-              </motion.a>
+                <motion.button
+                  type="button"
+                  onClick={() => setIsResumeMenuOpen((open) => !open)}
+                  aria-haspopup="menu"
+                  aria-expanded={isResumeMenuOpen}
+                  className="px-5 py-2 bg-[#4F46E5] text-white font-medium text-sm hover:bg-[#4F46E5]/20 hover:text-[#D1FAE5] border border-[#4F46E5] transition-all duration-300 flex items-center gap-2"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Download size={16} />
+                  Resume
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${isResumeMenuOpen ? 'rotate-180' : ''}`} />
+                </motion.button>
+                <AnimatePresence>
+                  {isResumeMenuOpen && (
+                    <motion.div
+                      role="menu"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 mt-2 w-72 bg-[#1A1A24] border border-white/10 shadow-xl shadow-black/40 overflow-hidden"
+                    >
+                      {profileData.resumes.map((resume) => (
+                        <a
+                          key={resume.path}
+                          role="menuitem"
+                          href={resume.path}
+                          download={resume.fileName}
+                          onClick={() => setIsResumeMenuOpen(false)}
+                          className="flex items-center gap-3 px-4 py-3 text-sm text-white/80 hover:text-[#D1FAE5] hover:bg-white/5 transition-colors"
+                        >
+                          <Download size={14} className="text-[#A7F3D0]" />
+                          {resume.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -144,17 +198,24 @@ const Header = () => {
                   {item.label}
                 </motion.button>
               ))}
-              <motion.a
-                href={profileData.resumePath}
-                download="Ahsan_Ali_Resume.pdf"
-                className="mt-4 px-6 py-3 bg-[#4F46E5] text-white font-medium flex items-center gap-2"
+              <motion.div
+                className="mt-4 flex flex-col items-stretch gap-3"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
-                <Download size={18} />
-                Download Resume
-              </motion.a>
+                {profileData.resumes.map((resume) => (
+                  <a
+                    key={resume.path}
+                    href={resume.path}
+                    download={resume.fileName}
+                    className="px-6 py-3 bg-[#4F46E5] text-white font-medium flex items-center justify-center gap-2"
+                  >
+                    <Download size={18} />
+                    {resume.label}
+                  </a>
+                ))}
+              </motion.div>
               <div className="flex items-center gap-6 mt-8 pt-8 border-t border-white/10">
                 <a href={profileData.github} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-[#D1FAE5]">
                   <Github size={24} />

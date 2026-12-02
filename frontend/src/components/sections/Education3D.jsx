@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { GraduationCap, Calendar, Award, BookOpen, MapPin } from 'lucide-react';
-import { education, awards } from '../../data/mock';
+import { education, awards } from '../../data/portfolio';
 
 // Clean 3D Education Card - No overlapping
 const EducationCard = ({ edu, index, isInView }) => {
@@ -55,10 +55,14 @@ const EducationCard = ({ edu, index, isInView }) => {
         </h3>
 
         {/* Institution */}
-        <div className="flex items-center gap-2 text-white/70 mb-4">
+        <div className="flex items-center gap-2 text-white/70 mb-2">
           <MapPin size={16} className="text-[#6366F1]" />
           <span className="font-medium">{edu.institution}</span>
         </div>
+
+        {edu.grade && (
+          <p className="text-[#A5B4FC] text-sm font-mono mb-4">{edu.grade}</p>
+        )}
 
         {/* Scholarship Badge */}
         {edu.scholarship && (
@@ -156,7 +160,7 @@ const Education3D = () => {
             Education <span className="gradient-text-aurora">Path</span>
           </h2>
           <p className="text-white/50 max-w-xl mx-auto">
-            A journey through academic excellence and continuous learning.
+            Computer science degrees from Sapienza University of Rome and the University of Debrecen.
           </p>
         </motion.div>
 
