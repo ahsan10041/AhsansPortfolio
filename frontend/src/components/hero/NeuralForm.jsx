@@ -33,7 +33,7 @@ void main() {
     sin(p.z * 2.1 + uTime * 1.1 + s * 12.0),
     sin(p.x * 2.7 + uTime * 0.8 + s * 3.0)
   );
-  p += n * (0.012 + uTurb * 0.34);
+  p += n * (0.012 + uTurb * 0.26);
 
   float cy = cos(uRotY);
   float sy = sin(uRotY);
@@ -54,7 +54,7 @@ void main() {
   if (l > 0.0001) ndc += normalize(d) * push * vec2(1.0 / uAspect, 1.0);
 
   gl_Position = vec4(ndc, 0.0, 1.0);
-  gl_PointSize = uPointSize * aSeed.y * (4.2 / depth);
+  gl_PointSize = min(uPointSize * aSeed.y * (4.2 / max(depth, 0.5)), uPointSize * 2.4);
 
   float g = clamp(0.5 + p.y * 0.34 + p.x * 0.22 + (s - 0.5) * 0.3, 0.0, 1.0);
   vec3 blue = vec3(0.27, 0.45, 1.0);
@@ -238,7 +238,7 @@ function create2DRenderer(canvas, count) {
       const sy = Math.sin(p.rotY);
       const cx = Math.cos(p.rotX);
       const sx = Math.sin(p.rotX);
-      const amp = 0.012 + p.turb * 0.34;
+      const amp = 0.012 + p.turb * 0.26;
 
       buckets.forEach((bucket) => {
         ctx.fillStyle = bucket.style;
@@ -264,6 +264,7 @@ function create2DRenderer(canvas, count) {
           const ry = cx * y - sx * rz;
           const fz = sx * y + cx * rz;
           const depth = 4.2 - fz;
+          if (depth < 0.5) return;
           const f = (p.scale * 4.2) / depth;
           let ndcX = (rx * f) / p.aspect + p.offsetX;
           let ndcY = ry * f + p.offsetY;
@@ -276,7 +277,7 @@ function create2DRenderer(canvas, count) {
             ndcX += ((dx / l) * push) / p.aspect;
             ndcY += (dy / l) * push;
           }
-          const size = (p.pointSize * seeds[i * 2 + 1] * 4.2) / depth;
+          const size = Math.min((p.pointSize * seeds[i * 2 + 1] * 4.2) / depth, p.pointSize * 2.4);
           const px = ((ndcX + 1) / 2) * w;
           const py = ((1 - ndcY) / 2) * h;
           ctx.rect(px - size / 2, py - size / 2, size, size);

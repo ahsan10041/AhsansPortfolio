@@ -122,10 +122,10 @@ export function nebula(count, seed = 3) {
   const out = new Float32Array(count * 3);
   for (let i = 0; i < count; i += 1) {
     const [dx, dy, dz] = randomDirection(rand);
-    const r = 1.6 + rand() * 2.4;
+    const r = 1.5 + rand() * 1.8;
     out[i * 3] = dx * r * 1.4;
     out[i * 3 + 1] = dy * r * 0.8;
-    out[i * 3 + 2] = dz * r;
+    out[i * 3 + 2] = dz * r * 0.6;
   }
   return out;
 }
