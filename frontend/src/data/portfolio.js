@@ -1,8 +1,10 @@
 export const profile = {
   name: 'Ahsan Ali',
-  headline: 'ML/AI and software engineer in Rome.',
+  role: 'ML/AI and software engineer',
+  city: 'Rome',
+  headline: 'I build AI models and the software that runs them.',
   intro:
-    "I build machine learning and deep learning models, and production backend software in Python, Node.js and Java. Master's student in Computer Science at Sapienza University of Rome.",
+    "Master's student in Computer Science at Sapienza University of Rome, with two years of industry experience. Open to AI/ML and software engineering roles.",
   bio: "I'm finishing a Master's in Computer Science at Sapienza, focused on machine learning and deep learning, from model design and training to honest evaluation. I also have two years of industry experience writing production backend code in Python, Node.js and Java.",
   location: 'Rome, Italy',
   email: 'ahsan.deb@gmail.com',
@@ -12,13 +14,13 @@ export const profile = {
   github: 'https://github.com/ahsan10041',
   resumes: [
     {
-      label: 'AI/ML CV',
+      label: 'Download AI/ML CV',
       longLabel: 'AI/ML resume',
       path: '/assets/Ahsan_Ali_Resume_AIML.pdf',
       fileName: 'Ahsan_Ali_Resume_AIML.pdf'
     },
     {
-      label: 'Software engineering CV',
+      label: 'Download software CV',
       longLabel: 'Software engineering resume',
       path: '/assets/Ahsan_Ali_Resume_SoftwareEngineering.pdf',
       fileName: 'Ahsan_Ali_Resume_SoftwareEngineering.pdf'
@@ -29,8 +31,35 @@ export const profile = {
     { term: 'Industry experience', value: '2 years' },
     { term: "Master's average", value: '27/30' },
     { term: 'Graduating', value: 'June 2027' }
+  ],
+  stats: [
+    { value: '2 yrs', label: 'industry experience' },
+    { value: '4', label: 'engineering roles' },
+    { value: '7', label: 'AI and software projects' },
+    { value: '27/30', label: "Master's average at Sapienza" }
   ]
 };
+
+export const stack = [
+  'Python',
+  'PyTorch',
+  'TensorFlow',
+  'scikit-learn',
+  'Node.js',
+  'Java',
+  'Spring Boot',
+  'SQL',
+  'PostgreSQL',
+  'MongoDB',
+  'AWS',
+  'Docker',
+  'Linux',
+  'Git',
+  'OpenCV',
+  'Flask',
+  'REST APIs',
+  'C++'
+];
 
 export const thesis = {
   title: 'Rock-art detection, classification and segmentation',
@@ -75,7 +104,7 @@ export const projects = [
     area: 'Biometrics',
     headline: 'EER 5.5%',
     summary:
-      'Attendance system with face recognition and presentation-attack detection, served as a Flask web app.',
+      'An attendance system that recognises faces in real time and rejects printed photos or phone screens held up to the camera.',
     problem:
       'Face-based attendance stops proxy sign-ins, but a printed photo or a phone screen held up to the camera can fool a naive system.',
     approach:
@@ -88,8 +117,7 @@ export const projects = [
     title: 'KINESIS, real-time exercise guidance',
     area: 'Human-computer interaction',
     headline: '12 exercises',
-    summary:
-      'Browser-based exercise coach that tracks body pose from the webcam and gives live feedback on posture.',
+    summary: 'A browser app that watches a workout through the webcam and corrects posture live.',
     problem:
       'People training alone at home get no feedback on their form, which leads to poor technique and a higher risk of injury.',
     approach:
@@ -102,7 +130,8 @@ export const projects = [
     title: 'Serverless image processing on AWS Lambda',
     area: 'Cloud computing',
     headline: '2.18× speedup',
-    summary: 'Image-processing pipeline on AWS Lambda, benchmarked for reliability, speed and cost.',
+    summary:
+      'A cloud image-processing service on AWS Lambda, tuned until it ran more than twice as fast with zero failures.',
     problem:
       'Serverless platforms promise easy scaling, but memory settings and request volume drive reliability and cost in ways that are hard to predict up front.',
     approach:
@@ -120,7 +149,7 @@ export const projects = [
     area: 'Computer vision',
     headline: '4-stage pipeline',
     summary:
-      'Deep learning pipeline for car validation, damage detection, localisation and severity estimation.',
+      'A deep learning pipeline that checks a car photo, finds the damage, locates it and estimates how bad it is.',
     problem:
       'Insurance claims need manual damage assessment, which is slow, subjective and prone to error. That delays claims and raises operating costs.',
     approach:
@@ -133,7 +162,7 @@ export const projects = [
     title: 'UML and SQL transformation tool',
     area: 'Software engineering',
     headline: 'Round-trip',
-    summary: 'Bidirectional tool that converts UML class diagrams into normalised SQL schemas and back.',
+    summary: 'A tool that turns software design diagrams into working database schemas, and back again.',
     problem:
       'Converting between UML diagrams and database schemas by hand is error-prone and slow, and keeping the two consistent over time is hard.',
     approach:
@@ -146,7 +175,7 @@ export const projects = [
     title: 'Cotton plant disease classification',
     area: 'Computer vision',
     headline: '~80% val. accuracy',
-    summary: 'Image classifier using ResNet50 transfer learning to detect six types of cotton plant disease.',
+    summary: 'A deep learning model that spots six cotton plant diseases from a photo of a leaf.',
     problem:
       'Undetected plant diseases cause major crop losses, and manual inspection is slow and needs expert knowledge. Early automated detection helps protect yields.',
     approach:

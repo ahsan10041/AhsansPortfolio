@@ -1,4 +1,5 @@
 import Hero from './components/hero/Hero';
+import Highlights from './components/Highlights';
 import About from './components/About';
 import Work from './components/Work';
 import Experience from './components/Experience';
@@ -15,6 +16,7 @@ export default function App() {
       </a>
       <Hero />
       <main id="main">
+        <Highlights />
         <About />
         <Work />
         <Experience />

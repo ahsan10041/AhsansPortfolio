@@ -23,7 +23,7 @@ export default function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact__inner">
         <h2 id="contact-title" className="contact__title">
-          Get in touch
+          Let's build something together
         </h2>
         <p className="contact__lead">
           I'm open to AI/ML and software engineering roles. Email is the quickest way to reach me.
@@ -31,7 +31,7 @@ export default function Contact() {
 
         <div className="contact__email">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <button type="button" className="button button--outline-light" onClick={copyEmail}>
+          <button type="button" className="button button--ghost" onClick={copyEmail}>
             <CopyIcon />
             {copied ? 'Copied' : 'Copy email'}
           </button>

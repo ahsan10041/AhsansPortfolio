@@ -1,21 +1,24 @@
 :root {
   --font: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 
+  --bg: #07080d;
+  --surface: #0e1018;
+  --surface-2: #151826;
+  --text: #eef0f6;
+  --text-soft: #9ba2b5;
+  --rule: rgb(238 240 246 / 0.12);
+  --accent: #7088ff;
+  --coral: #ff7a4a;
+  --violet: #a46dff;
+  --signal: #4be3f0;
   --stone-900: #1a120d;
   --bone: #f1e9dc;
   --bone-dim: #c8b9a4;
-  --signal: #4be3f0;
-
-  --paper: #e6e7e4;
-  --ink: #17191b;
-  --ink-soft: #52575c;
-  --rule: #bfc3bf;
-  --accent: #2a3df5;
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --content: 78rem;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -32,8 +35,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
   font-weight: 400;
@@ -138,13 +141,23 @@ svg {
   background: #fff;
 }
 
-.button--dark {
-  background: var(--ink);
-  color: var(--paper);
+.button--primary {
+  background: linear-gradient(100deg, #5b6dff, #8b5cff 55%, #ff7a4a);
+  color: #fff;
 }
 
-.button--dark:hover {
-  background: #000;
+.button--primary:hover {
+  filter: brightness(1.1);
+}
+
+.button--ghost {
+  border-color: rgb(238 240 246 / 0.28);
+  color: var(--text);
+}
+
+.button--ghost:hover {
+  border-color: var(--text);
+  background: rgb(238 240 246 / 0.06);
 }
 
 .button--outline-light {
@@ -192,7 +205,7 @@ svg {
   flex-wrap: wrap;
   gap: 0.35rem 1.1rem;
   list-style: none;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 0.875rem;
 }
 

@@ -1,32 +1,24 @@
-import { useRef, useState } from 'react';
-import LossLandscape, { RUN_COLORS } from './LossLandscape';
-import { OPTIMIZERS } from './landscape';
+import { useState } from 'react';
+import NeuralForm from './NeuralForm';
 import useMediaQuery from '../../hooks/useMediaQuery';
 import { DownloadIcon } from '../icons';
 import { profile } from '../../data/portfolio';
 import './hero.css';
 
-function runStatus(run) {
-  if (!run.done) return 'descending';
-  return run.global ? 'global minimum' : 'local minimum';
-}
-
 export default function Hero() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const portrait = useMediaQuery('(max-aspect-ratio: 17/20)');
-  const [optimizer, setOptimizer] = useState('adam');
-  const [runs, setRuns] = useState([]);
-  const mapRef = useRef(null);
+  const stacked = useMediaQuery('(max-width: 900px), (max-aspect-ratio: 1/1)');
+  const [phase, setPhase] = useState('brain');
 
   return (
     <header id="top" className="hero">
-      <LossLandscape
-        ref={mapRef}
-        kind={portrait ? 'portrait' : 'landscape'}
-        optimizer={optimizer}
-        instant={reducedMotion}
-        onRuns={setRuns}
-      />
+      <div className="hero__glow" />
+      <NeuralForm layout={stacked ? 'stacked' : 'split'} still={reducedMotion} onPhase={setPhase} />
+
+      <p className="hero__caption" aria-hidden="true">
+        <span className={phase === 'brain' ? 'is-on' : ''}>Machine learning</span>
+        <span className={phase === 'code' ? 'is-on' : ''}>Software engineering</span>
+      </p>
 
       <nav className="hero__nav" aria-label="Sections">
         <a className="hero__home" href="#top">
@@ -49,16 +41,16 @@ export default function Hero() {
       </nav>
 
       <div className="hero__copy">
-        <h1 id="hero-title" className="hero__title">
-          {profile.name}
-        </h1>
-        <p className="hero__lead">{profile.headline}</p>
+        <p className="hero__intro">
+          {profile.name}, {profile.role} in {profile.city}
+        </p>
+        <h1 className="hero__title">{profile.headline}</h1>
         <p className="hero__sub">{profile.intro}</p>
         <div className="hero__actions">
-          {profile.resumes.map((resume) => (
+          {profile.resumes.map((resume, i) => (
             <a
               key={resume.path}
-              className="button button--dark"
+              className={`button ${i === 0 ? 'button--primary' : 'button--ghost'}`}
               href={resume.path}
               download={resume.fileName}
             >
@@ -67,42 +59,10 @@ export default function Hero() {
             </a>
           ))}
           <a className="hero__work-link" href="#work">
-            See my work
+            View projects
           </a>
         </div>
       </div>
-
-      <section className="lab" aria-label="Gradient descent demo">
-        <p className="lab__hint">Click or tap the map to run gradient descent with</p>
-        <div className="lab__opts" role="group" aria-label="Optimizer">
-          {Object.entries(OPTIMIZERS).map(([key, o]) => (
-            <button
-              key={key}
-              type="button"
-              className="lab__opt"
-              aria-pressed={optimizer === key}
-              style={{ '--run': RUN_COLORS[key] }}
-              onClick={() => setOptimizer(key)}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-        <ol className="lab__runs">
-          {runs.map((run) => (
-            <li key={run.id} className="lab__run" style={{ '--run': RUN_COLORS[run.opt] }}>
-              <span className="lab__swatch" />
-              <span className="lab__name">{OPTIMIZERS[run.opt].label}</span>
-              <span className="lab__num">step {run.step}</span>
-              <span className="lab__num">loss {run.loss.toFixed(3)}</span>
-              <span className="lab__status">{runStatus(run)}</span>
-            </li>
-          ))}
-        </ol>
-        <button type="button" className="lab__random" onClick={() => mapRef.current?.randomRun(optimizer)}>
-          Start from a random point
-        </button>
-      </section>
     </header>
   );
 }

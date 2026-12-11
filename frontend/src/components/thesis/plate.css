@@ -7,7 +7,8 @@
   isolation: isolate;
   aspect-ratio: 2 / 1;
   overflow: hidden;
-  border-radius: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
   background: var(--stone-900) url('../../assets/stone.webp') center / cover no-repeat;
 }
 
@@ -17,7 +18,7 @@
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   margin-top: 0.75rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 0.875rem;
 }
 
@@ -25,7 +26,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink);
+  color: var(--text);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -35,7 +36,7 @@
 }
 
 .plate__replay:disabled {
-  color: var(--ink-soft);
+  color: var(--text-soft);
   cursor: default;
 }
 
