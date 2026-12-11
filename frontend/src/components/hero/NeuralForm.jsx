@@ -108,38 +108,7 @@ function compile(gl, type, source) {
   return shader;
 }
 
-export default function NeuralForm({ layout, still, onPhase }) {
-  const canvasRef = useRef(null);
-  const onPhaseRef = useRef(onPhase);
-  onPhaseRef.current = onPhase;
-
-  useEffect(() => {
-    let alive = true;
-    let teardown = null;
-    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-    ready.then(() => {
-      if (alive) teardown = setup(canvasRef.current, layout, still, onPhaseRef);
-    });
-    return () => {
-      alive = false;
-      if (teardown) teardown();
-    };
-  }, [layout, still]);
-
-  return <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />;
-}
-
-function setup(canvas, layout, still, onPhaseRef) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
-  if (!gl) return null;
-
-  const program = gl.createProgram();
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
-  gl.linkProgram(program);
-  gl.useProgram(program);
-
-  const count = layout === 'stacked' ? 18000 : 34000;
+function makeSeeds(count) {
   const seeds = new Float32Array(count * 2);
   for (let i = 0; i < count; i += 1) {
     const r = Math.sin(i * 12.9898) * 43758.5453;
@@ -147,6 +116,20 @@ function setup(canvas, layout, still, onPhaseRef) {
     const q = Math.sin(i * 78.233) * 12543.123;
     seeds[i * 2 + 1] = 0.55 + (q - Math.floor(q)) * 1.25;
   }
+  return seeds;
+}
+
+function createGLRenderer(canvas, count) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
+  if (!gl) return null;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
+  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
   const buffers = [];
   const attribute = (name, data, size) => {
     const buffer = gl.createBuffer();
@@ -160,7 +143,7 @@ function setup(canvas, layout, still, onPhaseRef) {
   attribute('aStart', nebula(count), 3);
   attribute('aBrain', brain(count), 3);
   attribute('aCode', glyph(count, '</>'), 3);
-  attribute('aSeed', seeds, 2);
+  attribute('aSeed', makeSeeds(count), 2);
 
   const u = {};
   [
@@ -185,6 +168,154 @@ function setup(canvas, layout, still, onPhaseRef) {
   gl.blendFunc(gl.ONE, gl.ONE);
   gl.clearColor(0, 0, 0, 0);
 
+  return {
+    resize() {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    },
+    draw(p) {
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(u.uTime, p.time);
+      gl.uniform1f(u.uMix, p.mix);
+      gl.uniform1f(u.uAssemble, p.assemble);
+      gl.uniform1f(u.uTurb, p.turb);
+      gl.uniform1f(u.uRotY, p.rotY);
+      gl.uniform1f(u.uRotX, p.rotX);
+      gl.uniform1f(u.uAspect, p.aspect);
+      gl.uniform1f(u.uScale, p.scale);
+      gl.uniform1f(u.uPointSize, p.pointSize * p.dpr);
+      gl.uniform1f(u.uMouseForce, p.mouseForce);
+      gl.uniform2f(u.uOffset, p.offsetX, p.offsetY);
+      gl.uniform2f(u.uMouse, p.mouseX, p.mouseY);
+      gl.drawArrays(gl.POINTS, 0, count);
+    },
+    destroy() {
+      buffers.forEach((b) => gl.deleteBuffer(b));
+      gl.deleteProgram(program);
+    }
+  };
+}
+
+// Same maths as the vertex shader, run on the CPU for browsers without WebGL.
+// Particles are bucketed by colour and brightness so each bucket is one fill call.
+function create2DRenderer(canvas, count) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const start = nebula(count);
+  const brainPts = brain(count);
+  const code = glyph(count, '</>');
+  const seeds = makeSeeds(count);
+
+  const palette = [
+    [69, 115, 255],
+    [104, 100, 255],
+    [158, 92, 255],
+    [205, 104, 196],
+    [255, 120, 74]
+  ];
+  const levels = [0.35, 0.6, 0.85];
+  const buckets = palette.flatMap((rgb) =>
+    levels.map((a) => ({ style: `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`, items: [] }))
+  );
+  for (let i = 0; i < count; i += 1) {
+    const x = brainPts[i * 3];
+    const y = brainPts[i * 3 + 1];
+    const s = seeds[i * 2];
+    const g = Math.min(Math.max(0.5 + y * 0.34 + x * 0.22 + (s - 0.5) * 0.3, 0), 1);
+    const c = Math.min(palette.length - 1, Math.floor(g * palette.length));
+    const a = Math.min(levels.length - 1, Math.floor(s * levels.length));
+    buckets[c * levels.length + a].items.push(i);
+  }
+
+  return {
+    resize() {},
+    draw(p) {
+      const w = canvas.width / p.dpr;
+      const h = canvas.height / p.dpr;
+      ctx.setTransform(p.dpr, 0, 0, p.dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      const cy = Math.cos(p.rotY);
+      const sy = Math.sin(p.rotY);
+      const cx = Math.cos(p.rotX);
+      const sx = Math.sin(p.rotX);
+      const amp = 0.012 + p.turb * 0.34;
+
+      buckets.forEach((bucket) => {
+        ctx.fillStyle = bucket.style;
+        ctx.beginPath();
+        bucket.items.forEach((i) => {
+          const k = i * 3;
+          const s = seeds[i * 2];
+          let x = start[k] + (brainPts[k] + (code[k] - brainPts[k]) * p.mix - start[k]) * p.assemble;
+          let y =
+            start[k + 1] +
+            (brainPts[k + 1] + (code[k + 1] - brainPts[k + 1]) * p.mix - start[k + 1]) * p.assemble;
+          let z =
+            start[k + 2] +
+            (brainPts[k + 2] + (code[k + 2] - brainPts[k + 2]) * p.mix - start[k + 2]) * p.assemble;
+          const nx = Math.sin(y * 2.3 + p.time * 0.9 + s * 6.283);
+          const ny = Math.sin(z * 2.1 + p.time * 1.1 + s * 12.0);
+          const nz = Math.sin(x * 2.7 + p.time * 0.8 + s * 3.0);
+          x += nx * amp;
+          y += ny * amp;
+          z += nz * amp;
+          const rx = cy * x + sy * z;
+          const rz = -sy * x + cy * z;
+          const ry = cx * y - sx * rz;
+          const fz = sx * y + cx * rz;
+          const depth = 4.2 - fz;
+          const f = (p.scale * 4.2) / depth;
+          let ndcX = (rx * f) / p.aspect + p.offsetX;
+          let ndcY = ry * f + p.offsetY;
+          const dx = (ndcX - p.mouseX) * p.aspect;
+          const dy = ndcY - p.mouseY;
+          const l = Math.hypot(dx, dy);
+          if (p.mouseForce > 0 && l < 0.34 && l > 0.0001) {
+            const t = 1 - l / 0.34;
+            const push = p.mouseForce * t * t * (3 - 2 * t) * 0.11;
+            ndcX += ((dx / l) * push) / p.aspect;
+            ndcY += (dy / l) * push;
+          }
+          const size = (p.pointSize * seeds[i * 2 + 1] * 4.2) / depth;
+          const px = ((ndcX + 1) / 2) * w;
+          const py = ((1 - ndcY) / 2) * h;
+          ctx.rect(px - size / 2, py - size / 2, size, size);
+        });
+        ctx.fill();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    },
+    destroy() {}
+  };
+}
+
+export default function NeuralForm({ layout, still, onPhase }) {
+  const canvasRef = useRef(null);
+  const onPhaseRef = useRef(onPhase);
+  onPhaseRef.current = onPhase;
+
+  useEffect(() => {
+    let alive = true;
+    let teardown = null;
+    const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+    ready.then(() => {
+      if (alive) teardown = setup(canvasRef.current, layout, still, onPhaseRef);
+    });
+    return () => {
+      alive = false;
+      if (teardown) teardown();
+    };
+  }, [layout, still]);
+
+  return <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />;
+}
+
+function setup(canvas, layout, still, onPhaseRef) {
+  const stacked = layout === 'stacked';
+  const renderer =
+    createGLRenderer(canvas, stacked ? 18000 : 34000) || create2DRenderer(canvas, stacked ? 5000 : 9000);
+  if (!renderer) return null;
+
   const pointer = { x: 0, y: 0, force: 0, target: 0, tiltX: 0, tiltY: 0 };
   let width = 0;
   let height = 0;
@@ -197,7 +328,7 @@ function setup(canvas, layout, still, onPhaseRef) {
     height = rect.height;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    renderer.resize();
   };
   resize();
   const observer = new ResizeObserver(resize);
@@ -223,12 +354,12 @@ function setup(canvas, layout, still, onPhaseRef) {
 
   let raf = 0;
   let lastPhase = -1;
-  const start = performance.now();
+  const startedAt = performance.now();
 
   const draw = (now) => {
     raf = requestAnimationFrame(draw);
     if (!visible || !width) return;
-    const seconds = still ? 60 : (now - start) / 1000;
+    const seconds = still ? 60 : (now - startedAt) / 1000;
     const assemble = still ? 1 : ease(Math.min(seconds / ASSEMBLE_S, 1));
     const { mix, turb } = still ? { mix: 0, turb: 0 } : morphAt(seconds);
 
@@ -237,25 +368,23 @@ function setup(canvas, layout, still, onPhaseRef) {
     pointer.tiltY += (pointer.y * pointer.target - pointer.tiltY) * 0.04;
 
     const aspect = width / height;
-    const stacked = layout === 'stacked';
-    const scale = stacked ? Math.min(0.4, 0.6 * aspect) : Math.min(0.5, 0.33 * aspect);
-    const offsetX = stacked ? 0 : 0.5;
-    const offsetY = stacked ? 0.53 : 0.02;
-
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(u.uTime, seconds);
-    gl.uniform1f(u.uMix, mix);
-    gl.uniform1f(u.uAssemble, assemble);
-    gl.uniform1f(u.uTurb, turb + (1 - assemble) * 0.6);
-    gl.uniform1f(u.uRotY, (still ? -0.35 : -0.25 + 0.5 * Math.sin(seconds * 0.3)) + pointer.tiltX * 0.35);
-    gl.uniform1f(u.uRotX, -0.22 - pointer.tiltY * 0.2);
-    gl.uniform1f(u.uAspect, aspect);
-    gl.uniform1f(u.uScale, scale);
-    gl.uniform1f(u.uPointSize, (stacked ? 2.0 : 2.3) * dpr);
-    gl.uniform1f(u.uMouseForce, still ? 0 : pointer.force);
-    gl.uniform2f(u.uOffset, offsetX, offsetY);
-    gl.uniform2f(u.uMouse, pointer.x, pointer.y);
-    gl.drawArrays(gl.POINTS, 0, count);
+    renderer.draw({
+      time: seconds,
+      mix,
+      assemble,
+      turb: turb + (1 - assemble) * 0.6,
+      rotY: (still ? -0.35 : -0.25 + 0.5 * Math.sin(seconds * 0.3)) + pointer.tiltX * 0.35,
+      rotX: -0.22 - pointer.tiltY * 0.2,
+      aspect,
+      scale: stacked ? Math.min(0.4, 0.6 * aspect) : Math.min(0.5, 0.33 * aspect),
+      pointSize: stacked ? 2.0 : 2.3,
+      dpr,
+      mouseForce: still ? 0 : pointer.force,
+      offsetX: stacked ? 0 : 0.5,
+      offsetY: stacked ? 0.53 : 0.02,
+      mouseX: pointer.x,
+      mouseY: pointer.y
+    });
 
     const phase = mix > 0.5 ? 1 : 0;
     if (phase !== lastPhase) {
@@ -272,7 +401,6 @@ function setup(canvas, layout, still, onPhaseRef) {
     io.disconnect();
     window.removeEventListener('pointermove', onMove);
     document.removeEventListener('pointerleave', onLeave);
-    buffers.forEach((b) => gl.deleteBuffer(b));
-    gl.deleteProgram(program);
+    renderer.destroy();
   };
 }
