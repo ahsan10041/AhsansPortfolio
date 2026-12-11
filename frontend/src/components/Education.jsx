@@ -1,42 +1,36 @@
-import { awards, education } from '../data/portfolio';
+import { education } from '../data/portfolio';
+import useInView from '../hooks/useInView';
+import { trackSpotlight } from './spotlight';
 
 export default function Education() {
+  const [ref, { seen }] = useInView({ threshold: 0.2 });
+
   return (
-    <section id="education" className="section" aria-labelledby="education-title">
+    <section
+      ref={ref}
+      id="education"
+      className={`section${seen ? ' is-in' : ''}`}
+      aria-labelledby="education-title"
+    >
       <div className="section__inner">
-        <h2 id="education-title" className="section__title">
+        <h2 id="education-title" className="section__title reveal">
           Education
         </h2>
-        <ol className="timeline">
-          {education.map((item) => (
-            <li key={item.degree} className="entry grid">
-              <p className="entry__period">{item.period}</p>
-              <div className="entry__main">
-                <h3 className="entry__title">{item.degree}</h3>
-                <p className="entry__org">
-                  <strong>{item.institution}</strong>
-                </p>
-                <p className="entry__summary">{item.grade}</p>
-                <p className="entry__courses">
-                  <span className="visually-hidden">Courses: </span>
-                  {item.courses.join(', ')}
-                </p>
-              </div>
+        <ul className="degrees">
+          {education.map((item, i) => (
+            <li
+              key={item.degree}
+              className="degree glow-card reveal"
+              style={{ '--i': i + 1 }}
+              onPointerMove={trackSpotlight}
+            >
+              <p className="degree__period">{item.period}</p>
+              <h3 className="degree__name">{item.degree}</h3>
+              <p className="degree__school">{item.institution}</p>
+              <p className="degree__note">{item.note}</p>
             </li>
           ))}
-        </ol>
-
-        <div className="awards grid">
-          <h3 className="awards__title">Awards</h3>
-          <ul className="awards__list">
-            {awards.map((award) => (
-              <li key={award.title}>
-                <strong>{award.title}</strong>
-                <span>{award.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </ul>
       </div>
     </section>
   );

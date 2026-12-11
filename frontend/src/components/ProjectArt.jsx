@@ -1,70 +1,100 @@
 import { createContext, useContext, useId } from 'react';
 
-// Small line illustrations that show what each project does at a glance.
+// Line illustrations for the project cards. Strokes marked `draw` trace themselves in when the
+// card scrolls into view; a few elements keep a slow loop going while the card is on screen.
 
 const Gradient = createContext('');
 
-function useStroke() {
+const rect = (x, y, w, h, r = 3) =>
+  `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+
+const ellipse = (cx, cy, rx, ry) =>
+  `M${cx} ${cy - ry}A${rx} ${ry} 0 1 1 ${cx} ${cy + ry}A${rx} ${ry} 0 1 1 ${cx} ${cy - ry}Z`;
+
+function Line({ d, delay = 0, width = 2, className = 'draw' }) {
   const id = useContext(Gradient);
-  return { paint: `url(#${id})`, stroke: { ...stroke, stroke: `url(#${id})` } };
+  return (
+    <path
+      className={className}
+      d={d}
+      pathLength="1"
+      fill="none"
+      stroke={`url(#${id})`}
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ '--d': `${delay}s` }}
+    />
+  );
 }
 
-const stroke = {
-  fill: 'none',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round'
-};
+function Dot({ x, y, r = 3, delay = 0, className = 'pop' }) {
+  const id = useContext(Gradient);
+  return (
+    <circle className={className} cx={x} cy={y} r={r} fill={`url(#${id})`} style={{ '--d': `${delay}s` }} />
+  );
+}
+
+function Label({ x, y, soft, delay = 0.9, children }) {
+  return (
+    <text
+      x={x}
+      y={y}
+      className={`art-label fade${soft ? ' art-label--soft' : ''}`}
+      style={{ '--d': `${delay}s` }}
+    >
+      {children}
+    </text>
+  );
+}
 
 function Face() {
-  const { paint, stroke } = useStroke();
+  const id = useContext(Gradient);
   const dots = [
-    [128, 78],
-    [152, 78],
-    [140, 96],
-    [126, 112],
-    [140, 116],
-    [154, 112],
-    [116, 70],
-    [164, 70],
-    [140, 60],
-    [110, 96],
-    [170, 96]
+    [128, 82],
+    [152, 82],
+    [140, 99],
+    [127, 114],
+    [140, 118],
+    [153, 114],
+    [117, 74],
+    [163, 74],
+    [110, 99],
+    [170, 99]
   ];
   return (
     <>
-      <ellipse cx="140" cy="92" rx="38" ry="48" {...stroke} />
-      {dots.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="2.6" fill={paint} />
-      ))}
-      <path
-        d="M96 40h14M96 40v14M184 40h-14M184 40v14M96 146h14M96 146v-14M184 146h-14M184 146v-14"
-        {...stroke}
+      <Line d={ellipse(140, 96, 38, 48)} />
+      <Line
+        d="M94 40h14M94 40v14M186 40h-14M186 40v14M94 152h14M94 152v-14M186 152h-14M186 152v-14"
+        delay={0.3}
       />
-      <text x="196" y="52" className="art-label">
+      {dots.map(([x, y], i) => (
+        <Dot key={`${x}-${y}`} x={x} y={y} r={2.6} delay={0.4 + i * 0.05} />
+      ))}
+      <rect className="scan" x="102" y="48" width="76" height="2" rx="1" fill={`url(#${id})`} />
+      <Label x={200} y={56}>
         match found
-      </text>
-      <text x="196" y="72" className="art-label art-label--soft">
+      </Label>
+      <Label x={200} y={76} soft delay={1}>
         live, not a photo
-      </text>
+      </Label>
     </>
   );
 }
 
 function Pose() {
-  const { paint, stroke } = useStroke();
   const j = {
-    head: [140, 42],
-    neck: [140, 58],
+    neck: [140, 60],
     hip: [132, 104],
     lk: [160, 124],
     la: [150, 152],
     rk: [112, 126],
     ra: [118, 152],
-    le: [164, 76],
-    lw: [184, 64],
-    re: [116, 78],
-    rw: [98, 66]
+    le: [164, 78],
+    lw: [184, 66],
+    re: [116, 80],
+    rw: [98, 68]
   };
   const bones = [
     ['neck', 'hip'],
@@ -79,100 +109,62 @@ function Pose() {
   ];
   return (
     <>
-      <circle cx={j.head[0]} cy={j.head[1]} r="9" {...stroke} />
-      {bones.map(([a, b]) => (
-        <line key={a + b} x1={j[a][0]} y1={j[a][1]} x2={j[b][0]} y2={j[b][1]} {...stroke} />
+      <Line d={ellipse(140, 44, 9, 9)} />
+      {bones.map(([a, b], i) => (
+        <Line key={a + b} d={`M${j[a][0]} ${j[a][1]}L${j[b][0]} ${j[b][1]}`} delay={0.1 + i * 0.06} />
       ))}
-      {Object.entries(j).map(([k, [x, y]]) =>
-        k === 'head' ? null : <circle key={k} cx={x} cy={y} r="3.2" fill={paint} />
-      )}
-      <path d="M150 112a18 18 0 0 1 6 18" {...stroke} strokeWidth="1.5" />
-      <text x="196" y="112" className="art-label">
+      {Object.entries(j).map(([k, [x, y]], i) => (
+        <Dot key={k} x={x} y={y} r={3.2} delay={0.5 + i * 0.04} />
+      ))}
+      <Line d="M150 112a18 18 0 0 1 6 18" width={1.5} delay={0.8} className="draw pulse" />
+      <Label x={200} y={112}>
         knee angle
-      </text>
-      <text x="196" y="132" className="art-label art-label--soft">
+      </Label>
+      <Label x={200} y={132} soft delay={1}>
         good depth
-      </text>
+      </Label>
     </>
   );
 }
 
 function Bars() {
-  const { paint, stroke } = useStroke();
+  const id = useContext(Gradient);
   return (
     <>
-      <path d="M70 150h200" {...stroke} strokeWidth="1.5" />
-      <rect x="96" y="54" width="44" height="96" rx="3" {...stroke} />
-      <rect x="176" y="106" width="44" height="44" rx="3" fill={paint} opacity="0.9" />
-      <text x="96" y="44" className="art-label art-label--soft">
+      <Label x={70} y={30} soft delay={0}>
+        processing time
+      </Label>
+      <Line d="M66 152H276" width={1.5} />
+      <Line d={rect(96, 56, 44, 96)} delay={0.2} />
+      <rect className="grow" x="178" y="108" width="44" height="44" rx="3" fill={`url(#${id})`} />
+      <Label x={96} y={48} soft delay={0.5}>
         512 MB
-      </text>
-      <text x="176" y="96" className="art-label">
+      </Label>
+      <Label x={178} y={100} delay={0.9}>
         1024 MB
-      </text>
-      <text x="232" y="128" className="art-label">
-        2.18×
-      </text>
-    </>
-  );
-}
-
-function Car() {
-  const { stroke } = useStroke();
-  return (
-    <>
-      <path
-        d="M62 128h18a16 16 0 0 0 32 0h76a16 16 0 0 0 32 0h22v-22l-20-8-26-26H118l-28 26-28 8z"
-        {...stroke}
-      />
-      <circle cx="96" cy="128" r="12" {...stroke} />
-      <circle cx="204" cy="128" r="12" {...stroke} />
-      <rect x="150" y="82" width="46" height="34" {...stroke} strokeDasharray="5 4" />
-      <text x="150" y="72" className="art-label">
-        dent, moderate
-      </text>
+      </Label>
+      <Label x={234} y={132} delay={1.1}>
+        2.18× faster
+      </Label>
     </>
   );
 }
 
 function Schema() {
-  const { stroke } = useStroke();
   return (
     <>
-      <rect x="58" y="46" width="78" height="92" rx="3" {...stroke} />
-      <path d="M58 66h78M70 84h40M70 100h52M70 116h34" {...stroke} strokeWidth="1.5" />
-      <rect x="196" y="46" width="86" height="92" rx="3" {...stroke} />
-      <path d="M196 66h86M196 90h86M196 114h86M232 46v92" {...stroke} strokeWidth="1.5" />
-      <path d="M146 82h40l-8-6M186 102h-40l8 6" {...stroke} />
-      <text x="58" y="36" className="art-label art-label--soft">
+      <Line d={rect(58, 46, 78, 96)} />
+      <Line d="M58 66h78M70 86h40M70 102h52M70 118h34" width={1.5} delay={0.3} />
+      <Line d={rect(204, 46, 86, 96)} delay={0.2} />
+      <Line d="M204 66h86M204 92h86M204 118h86M240 46v96" width={1.5} delay={0.5} />
+      <Line d="M146 84h46" className="flow" />
+      <Line d="M192 104h-46" className="flow flow--back" />
+      <Label x={58} y={36} soft delay={0.6}>
         UML
-      </text>
-      <text x="196" y="36" className="art-label art-label--soft">
+      </Label>
+      <Label x={204} y={36} soft delay={0.7}>
         SQL
-      </text>
-    </>
-  );
-}
-
-function Leaf() {
-  const { paint, stroke } = useStroke();
-  return (
-    <>
-      <path d="M92 146C88 92 126 52 196 44c6 70-34 110-104 102z" {...stroke} />
-      <path
-        d="M92 146c30-30 58-60 104-102M130 106l-12-22M152 84l-6-26M118 120l-22-6"
-        {...stroke}
-        strokeWidth="1.5"
-      />
-      <circle cx="150" cy="104" r="7" fill={paint} opacity="0.85" />
-      <circle cx="170" cy="78" r="5" fill={paint} opacity="0.85" />
-      <circle cx="132" cy="128" r="4" fill={paint} opacity="0.85" />
-      <text x="206" y="98" className="art-label">
-        leaf spot
-      </text>
-      <text x="206" y="118" className="art-label art-label--soft">
-        disease found
-      </text>
+      </Label>
     </>
   );
 }
@@ -181,9 +173,7 @@ const ART = {
   'face-recognition': Face,
   kinesis: Pose,
   serverless: Bars,
-  'car-damage': Car,
-  'uml-sql': Schema,
-  'cotton-disease': Leaf
+  'uml-sql': Schema
 };
 
 export default function ProjectArt({ id }) {
@@ -193,7 +183,7 @@ export default function ProjectArt({ id }) {
   return (
     <svg className="project-art" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="300" y2="170">
           <stop offset="0" stopColor="#6f86ff" />
           <stop offset="0.55" stopColor="#a46dff" />
           <stop offset="1" stopColor="#ff7a4a" />

@@ -1,10 +1,8 @@
 import Hero from './components/hero/Hero';
-import Highlights from './components/Highlights';
-import About from './components/About';
+import Pillars from './components/Pillars';
 import Work from './components/Work';
 import Experience from './components/Experience';
 import Education from './components/Education';
-import Skills from './components/Skills';
 import Contact from './components/Contact';
 import './sections.css';
 
@@ -16,12 +14,10 @@ export default function App() {
       </a>
       <Hero />
       <main id="main">
-        <Highlights />
-        <About />
+        <Pillars />
         <Work />
         <Experience />
         <Education />
-        <Skills />
         <Contact />
       </main>
     </>

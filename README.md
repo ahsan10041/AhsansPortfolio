@@ -26,9 +26,10 @@ yarn build
 
 ## Where things live
 
-- `frontend/src/data/portfolio.js`: all text content (profile, thesis, projects, experience, education, awards, skills)
+- `frontend/src/data/portfolio.js`: all text content (profile, what I do, thesis, projects, experience, education)
 - `frontend/src/components/hero/shapes.js`: point clouds for the hero (brain, code glyph, starting nebula)
 - `frontend/src/components/hero/NeuralForm.jsx`: WebGL renderer and morph timeline
+- `frontend/src/components/viz.jsx`: the animated network and service diagrams in What I do
 - `frontend/src/components/ProjectArt.jsx`: line illustrations on the project cards
 - `frontend/src/components/thesis/rockArt.js`: figure silhouettes and their placement for wide and narrow screens
 - `frontend/src/components/thesis/RockPanel.jsx`: the painted panel and the detection overlay

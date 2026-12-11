@@ -26,13 +26,13 @@ export default function Hero() {
         </a>
         <ul>
           <li>
+            <a href="#about">About</a>
+          </li>
+          <li>
             <a href="#work">Work</a>
           </li>
           <li>
             <a href="#experience">Experience</a>
-          </li>
-          <li>
-            <a href="#education">Education</a>
           </li>
           <li>
             <a href="#contact">Contact</a>

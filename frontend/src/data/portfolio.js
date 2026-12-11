@@ -5,7 +5,6 @@ export const profile = {
   headline: 'I build AI models and the software that runs them.',
   intro:
     "Master's student in Computer Science at Sapienza University of Rome, with two years of industry experience. Open to AI/ML and software engineering roles.",
-  bio: "I'm finishing a Master's in Computer Science at Sapienza, focused on machine learning and deep learning, from model design and training to honest evaluation. I also have two years of industry experience writing production backend code in Python, Node.js and Java.",
   location: 'Rome, Italy',
   email: 'ahsan.deb@gmail.com',
   phone: '+39 393 513 9789',
@@ -25,49 +24,41 @@ export const profile = {
       path: '/assets/Ahsan_Ali_Resume_SoftwareEngineering.pdf',
       fileName: 'Ahsan_Ali_Resume_SoftwareEngineering.pdf'
     }
-  ],
-  facts: [
-    { term: 'Based in', value: 'Rome, Italy' },
-    { term: 'Industry experience', value: '2 years' },
-    { term: "Master's average", value: '27/30' },
-    { term: 'Graduating', value: 'June 2027' }
-  ],
-  stats: [
-    { value: '2 yrs', label: 'industry experience' },
-    { value: '4', label: 'engineering roles' },
-    { value: '7', label: 'AI and software projects' },
-    { value: '27/30', label: "Master's average at Sapienza" }
   ]
 };
 
-export const stack = [
-  'Python',
-  'PyTorch',
-  'TensorFlow',
-  'scikit-learn',
-  'Node.js',
-  'Java',
-  'Spring Boot',
-  'SQL',
-  'PostgreSQL',
-  'MongoDB',
-  'AWS',
-  'Docker',
-  'Linux',
-  'Git',
-  'OpenCV',
-  'Flask',
-  'REST APIs',
-  'C++'
+export const pillars = [
+  {
+    id: 'ml',
+    title: 'Machine learning',
+    lead: 'From raw data to a trained model, and an evaluation that holds up on data the model has never seen.',
+    points: [
+      'Computer vision: detection, classification and segmentation',
+      'Training and fine-tuning deep networks',
+      'Experiments run at scale on GPU clusters'
+    ],
+    tools: ['PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'Ultralytics', 'NumPy', 'Pandas']
+  },
+  {
+    id: 'swe',
+    title: 'Software engineering',
+    lead: 'Backend services that run in production, with the APIs, data layer and cloud setup around them.',
+    points: [
+      'REST APIs and backend services',
+      'Relational and document databases',
+      'Deployment on AWS with Docker and Linux'
+    ],
+    tools: ['Python', 'Node.js', 'Java', 'Spring Boot', 'Flask', 'PostgreSQL', 'MongoDB', 'AWS', 'Docker']
+  }
 ];
 
 export const thesis = {
   title: 'Rock-art detection, classification and segmentation',
   context: "Master's thesis, Sapienza University of Rome. In progress.",
   summary:
-    'Archaeologists document rock-art sites with large sets of high-resolution field photos, but the figures are small, often faded and very unevenly spread across classes. Cataloguing them by hand is slow, and off-the-shelf detectors struggle with this kind of data.',
+    'Field campaigns produce hundreds of high-resolution photos of rock-art walls, but the painted figures are small, faded and unevenly spread across classes. Cataloguing them by hand is slow, and off-the-shelf detectors miss many of them.',
   approach:
-    'The pipeline is decoupled into three stages, each analysed and improved on its own. Every experiment uses leakage-free, site-grouped 5-fold cross-validation, adopted after measuring how much grouping by panel inflates accuracy. Built with the archaeology department and trained on the department HPC cluster.',
+    'A three-stage pipeline where each stage is improved on its own, evaluated with site-grouped cross-validation so no site ever appears in both training and test data. Trained on the department GPU cluster.',
   stages: [
     {
       key: 'detect',
@@ -88,13 +79,7 @@ export const thesis = {
       detail: 'Box-prompted model that cuts out the exact figure.'
     }
   ],
-  dataset: [
-    { value: '407', label: 'wall photos' },
-    { value: '5,764', label: 'labelled figures' },
-    { value: '10', label: 'classes' },
-    { value: '~79:1', label: 'class imbalance' }
-  ],
-  tech: ['Python', 'PyTorch', 'Ultralytics', 'OpenCV', 'scikit-learn', 'SLURM / HPC']
+  tech: ['Python', 'PyTorch', 'Ultralytics', 'OpenCV', 'SLURM']
 };
 
 export const projects = [
@@ -108,80 +93,48 @@ export const projects = [
     problem:
       'Face-based attendance stops proxy sign-ins, but a printed photo or a phone screen held up to the camera can fool a naive system.',
     approach:
-      'BlazeFace detects faces and FaceNet embeddings are matched by cosine similarity, with the operating point set to keep false accepts low. Anti-spoofing went through several iterations: a self-built seven-detector classical pipeline (LBP texture, FFT and optical-flow cues with dual-pathway score fusion), later replaced by a FasNet ensemble behind a fail-secure, background-threaded wrapper. Everything runs in a Flask app with MJPEG streaming and a REST API.',
-    results: ['EER 5.5%', 'ACER 12.5% with the classical PAD pipeline', 'FAR 3%, FRR 8%'],
-    tech: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'DeepFace', 'scikit-learn']
-  },
-  {
-    id: 'kinesis',
-    title: 'KINESIS, real-time exercise guidance',
-    area: 'Human-computer interaction',
-    headline: '12 exercises',
-    summary: 'A browser app that watches a workout through the webcam and corrects posture live.',
-    problem:
-      'People training alone at home get no feedback on their form, which leads to poor technique and a higher risk of injury.',
-    approach:
-      'MediaPipe PoseLandmarker runs fully client-side. Joint angles are scored against verified rules for each exercise and shown as live angle bars, a posture score ring and coaching cues, alongside reference videos from two viewpoints. Plain HTML, CSS and JavaScript with no build step.',
-    results: ['12 exercises in 4 categories', 'Runs fully in the browser'],
-    tech: ['JavaScript', 'HTML/CSS', 'MediaPipe']
+      'BlazeFace detects faces and FaceNet embeddings are matched by cosine similarity, with the operating point set to keep false accepts low. Anti-spoofing started as a self-built classical pipeline of texture, frequency and motion cues and was later replaced by a FasNet ensemble behind a fail-secure wrapper. Served from a Flask app with live video streaming and a REST API.',
+    results: ['Equal error rate 5.5%', 'False accepts 3%, false rejects 8%'],
+    tech: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'DeepFace']
   },
   {
     id: 'serverless',
-    title: 'Serverless image processing on AWS Lambda',
-    area: 'Cloud computing',
-    headline: '2.18× speedup',
+    title: 'Serverless image processing on AWS',
+    area: 'Cloud',
+    headline: '2.18× faster',
     summary:
-      'A cloud image-processing service on AWS Lambda, tuned until it ran more than twice as fast with zero failures.',
+      'An image-processing service on AWS Lambda, tuned until it ran more than twice as fast with zero failed requests.',
     problem:
       'Serverless platforms promise easy scaling, but memory settings and request volume drive reliability and cost in ways that are hard to predict up front.',
     approach:
-      'An image-processing pipeline on Lambda with S3 storage and CloudWatch monitoring, benchmarked across memory configurations. Doubling Lambda memory from 512 MB to 1024 MB removed all 87 failures and gave a 2.18× speedup. Cost trade-offs were modelled as a break-even analysis across request volumes. Team project.',
-    results: [
-      '2.18× speedup at 1024 MB',
-      '0 failures, down from 87',
-      'Break-even at roughly 30K to 71K requests a day'
-    ],
-    tech: ['Python', 'AWS Lambda', 'S3', 'CloudWatch', 'Pillow']
+      'A processing pipeline on Lambda with S3 storage and CloudWatch monitoring, benchmarked across memory configurations. Doubling memory from 512 MB to 1024 MB removed every failure and more than doubled throughput. Costs were modelled as a break-even analysis against request volume. Team project.',
+    results: ['2.18× speedup at 1024 MB', 'Failures down from 87 to 0'],
+    tech: ['Python', 'AWS Lambda', 'S3', 'CloudWatch']
   },
   {
-    id: 'car-damage',
-    title: 'Automated car damage assessment',
+    id: 'kinesis',
+    title: 'KINESIS, live exercise coaching',
     area: 'Computer vision',
-    headline: '4-stage pipeline',
-    summary:
-      'A deep learning pipeline that checks a car photo, finds the damage, locates it and estimates how bad it is.',
+    summary: 'A browser app that watches a workout through the webcam and corrects posture as it happens.',
     problem:
-      'Insurance claims need manual damage assessment, which is slow, subjective and prone to error. That delays claims and raises operating costs.',
+      'People training alone at home get no feedback on their form, which leads to poor technique and a higher risk of injury.',
     approach:
-      'A multi-stage pipeline of modular CNN classifiers, with VGG16 transfer learning at each stage: car validation, damage detection, damage localisation and severity estimation.',
-    results: ['Four modular stages', 'VGG16 transfer learning throughout'],
-    tech: ['Python', 'PyTorch', 'OpenCV', 'PIL']
+      'MediaPipe pose tracking runs entirely in the browser. Joint angles are scored against rules for each exercise and shown as live angle bars, a posture score and coaching cues, next to reference videos from two viewpoints.',
+    results: ['Twelve exercises', 'No server, everything runs on the device'],
+    tech: ['JavaScript', 'MediaPipe']
   },
   {
     id: 'uml-sql',
-    title: 'UML and SQL transformation tool',
+    title: 'UML and SQL round-trip tool',
     area: 'Software engineering',
-    headline: 'Round-trip',
-    summary: 'A tool that turns software design diagrams into working database schemas, and back again.',
+    summary:
+      'Turns software design diagrams into working database schemas, and existing schemas back into diagrams.',
     problem:
-      'Converting between UML diagrams and database schemas by hand is error-prone and slow, and keeping the two consistent over time is hard.',
+      'Converting between UML diagrams and database schemas by hand is slow and error-prone, and keeping the two consistent over time is harder still.',
     approach:
-      'A parser for the XMI 2.1 format with a forward transformation that generates normalised SQL schemas and executable DDL, plus reverse engineering from SQL back to UML with round-trip structural consistency.',
-    results: ['Bidirectional', 'Round-trip consistent', 'XMI 2.1 compliant'],
-    tech: ['Python', 'XMI 2.1', 'SQL', 'DDL']
-  },
-  {
-    id: 'cotton-disease',
-    title: 'Cotton plant disease classification',
-    area: 'Computer vision',
-    headline: '~80% val. accuracy',
-    summary: 'A deep learning model that spots six cotton plant diseases from a photo of a leaf.',
-    problem:
-      'Undetected plant diseases cause major crop losses, and manual inspection is slow and needs expert knowledge. Early automated detection helps protect yields.',
-    approach:
-      'A CNN classifier with a ResNet50 backbone trained on about 4,800 curated and augmented RGB images, using feature extraction followed by fine-tuning across six disease classes.',
-    results: ['~80% validation accuracy', '4,800 images', '6 classes'],
-    tech: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'NumPy']
+      'A parser for the XMI 2.1 format with a forward transformation that generates normalised schemas and executable DDL, plus reverse engineering from SQL back to UML that preserves structure across the round trip.',
+    results: ['Works in both directions', 'Structure preserved across the round trip'],
+    tech: ['Python', 'XMI', 'SQL']
   }
 ];
 
@@ -192,13 +145,12 @@ export const experience = [
     location: 'Remote, Pakistan',
     period: 'Jan 2025 to Dec 2025',
     start: '2025-01',
-    summary: 'Backend development for client projects, from onboarding to independent ownership of modules.',
     highlights: [
       'Developed and deployed production features in Python and Node.js for several client projects',
       'Diagnosed and fixed bugs in REST APIs and database layers, improving the stability of production modules',
       'Improved internal developer tools and documentation together with senior engineers'
     ],
-    tech: ['Python', 'Node.js', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB']
+    tech: ['Python', 'Node.js', 'PostgreSQL', 'MySQL', 'MongoDB']
   },
   {
     role: 'Python Developer Intern',
@@ -206,12 +158,11 @@ export const experience = [
     location: 'Remote, Karachi',
     period: 'Jul 2024 to Dec 2024',
     start: '2024-07',
-    summary: 'Backend development in Python as part of the engineering team.',
     highlights: [
       'Developed, tested and debugged Python backend modules and scripts',
       'Wrote technical documentation and took part in peer code reviews'
     ],
-    tech: ['Python', 'Git', 'Code review']
+    tech: ['Python', 'Git']
   },
   {
     role: 'Web Developer Intern',
@@ -219,12 +170,11 @@ export const experience = [
     location: 'Remote, Norway',
     period: 'Jan 2024 to Mar 2024',
     start: '2024-01',
-    summary: 'Front-end development and API integration for a production web platform.',
     highlights: [
-      'Built responsive UI components with JavaScript (ES6+), HTML5 and CSS3',
+      'Built responsive UI components for a production web platform',
       'Optimised REST API integrations and database queries to reduce latency'
     ],
-    tech: ['JavaScript', 'HTML', 'CSS', 'REST APIs']
+    tech: ['JavaScript', 'REST APIs']
   },
   {
     role: 'Java Developer Intern',
@@ -232,94 +182,25 @@ export const experience = [
     location: 'Remote',
     period: 'Jun 2023 to Aug 2023',
     start: '2023-06',
-    summary: 'Backend features in Java and Spring Boot.',
     highlights: [
       'Built backend features in Java and Spring Boot following clean architecture principles',
-      'Debugged and optimised application logic for performance and reliability',
-      'Worked in daily Scrum meetings and sprint-based delivery'
+      'Worked in sprint-based delivery with daily Scrum meetings'
     ],
-    tech: ['Java', 'Spring Boot', 'REST APIs', 'Agile/Scrum']
+    tech: ['Java', 'Spring Boot']
   }
 ];
 
 export const education = [
   {
-    degree: 'Master of Science in Computer Science',
+    degree: 'MSc Computer Science',
     institution: 'Sapienza University of Rome',
-    period: 'Sep 2024 to Jun 2027',
-    grade: 'Average grade 27/30, graduating June 2027',
-    courses: [
-      'Computer Vision',
-      'Advanced Machine Learning',
-      'Foundations of Data Science',
-      'Biometric Systems',
-      'Advanced Software Engineering',
-      'Cloud Computing',
-      'Distributed Systems',
-      'Security in Software Applications'
-    ]
+    period: '2024 to 2027',
+    note: 'Thesis in deep learning for archaeological imagery.'
   },
   {
-    degree: 'Bachelor of Science in Computer Science',
+    degree: 'BSc Computer Science',
     institution: 'University of Debrecen, Hungary',
-    period: 'Sep 2021 to Jun 2024',
-    grade: 'GPA 4.27/5, Stipendium Hungaricum Scholarship',
-    courses: ['Software Engineering', 'Data Structures and Algorithms', 'Databases', 'Operating Systems']
-  }
-];
-
-export const awards = [
-  {
-    title: 'Stipendium Hungaricum Scholarship',
-    detail: 'Fully funded Hungarian government scholarship for international students, HEC-nominated'
-  },
-  {
-    title: '100% scholarship',
-    detail: 'Full scholarship for IGCSE and A-levels'
-  },
-  {
-    title: "Dean's List of Honour",
-    detail: 'Recognition for academic excellence'
-  }
-];
-
-export const skills = [
-  { group: 'Languages', items: ['Python', 'Java', 'C++', 'JavaScript', 'SQL', 'HTML/CSS'] },
-  {
-    group: 'Machine learning',
-    items: [
-      'PyTorch',
-      'TensorFlow',
-      'Keras',
-      'scikit-learn',
-      'Transfer learning',
-      'NLP',
-      'Ultralytics YOLO',
-      'DINOv2',
-      'SAM',
-      'OpenCV',
-      'MediaPipe',
-      'DeepFace'
-    ]
-  },
-  {
-    group: 'Backend',
-    items: ['Flask', 'Node.js', 'Spring Boot', 'REST APIs', 'JavaFX', 'Streamlit', 'System design']
-  },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'NumPy', 'Pandas'] },
-  {
-    group: 'Cloud and tooling',
-    items: [
-      'AWS',
-      'Docker',
-      'Linux',
-      'SLURM / HPC',
-      'Git',
-      'CI/CD',
-      'Maven',
-      'JUnit',
-      'Selenium',
-      'Agile/Scrum'
-    ]
+    period: '2021 to 2024',
+    note: 'Stipendium Hungaricum scholarship, fully funded by the Hungarian government.'
   }
 ];
