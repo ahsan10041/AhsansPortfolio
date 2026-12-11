@@ -10,7 +10,7 @@
   --ink: #17191b;
   --ink-soft: #52575c;
   --rule: #bfc3bf;
-  --teal: #006a79;
+  --accent: #2a3df5;
 
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --content: 78rem;
@@ -136,6 +136,15 @@ svg {
 
 .button--light:hover {
   background: #fff;
+}
+
+.button--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button--dark:hover {
+  background: #000;
 }
 
 .button--outline-light {

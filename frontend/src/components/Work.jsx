@@ -1,50 +1,7 @@
 import { useId, useState } from 'react';
-import { projects, thesis } from '../data/portfolio';
+import { projects } from '../data/portfolio';
+import Thesis from './thesis/Thesis';
 import { PlusIcon } from './icons';
-
-function Thesis() {
-  return (
-    <article className="thesis grid" aria-labelledby="thesis-title">
-      <div className="thesis__text">
-        <p className="thesis__context">{thesis.context}</p>
-        <h3 id="thesis-title" className="thesis__title">
-          {thesis.title}
-        </h3>
-        <p>{thesis.summary}</p>
-        <p>{thesis.approach}</p>
-        <ul className="tech-list" aria-label="Tools">
-          {thesis.tech.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="thesis__side">
-        <ol className="stages">
-          {thesis.stages.map((stage, i) => (
-            <li key={stage.name} className="stage">
-              <span className="stage__num">{i + 1}</span>
-              <div>
-                <p className="stage__name">
-                  {stage.name} <span className="stage__model">{stage.model}</span>
-                </p>
-                <p className="stage__detail">{stage.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <dl className="dataset" aria-label="Dataset">
-          {thesis.dataset.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </article>
-  );
-}
 
 function ProjectRow({ project }) {
   const [open, setOpen] = useState(false);

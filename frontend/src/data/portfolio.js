@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Ahsan Ali',
-  headline: 'AI/ML and software engineer in Rome.',
+  headline: 'ML/AI and software engineer in Rome.',
   intro:
-    "I build computer vision systems and the backend services they run on. Master's student in Computer Science at Sapienza University of Rome.",
-  bio: "I'm finishing a Master's in Computer Science at Sapienza, focused on computer vision and deep learning. I also have two years of industry experience, mostly backend work in Python, Node.js and Java. My thesis detects, classifies and segments figures in photographs of prehistoric rock art.",
+    "I build machine learning and deep learning models, and production backend software in Python, Node.js and Java. Master's student in Computer Science at Sapienza University of Rome.",
+  bio: "I'm finishing a Master's in Computer Science at Sapienza, focused on machine learning and deep learning, from model design and training to honest evaluation. I also have two years of industry experience writing production backend code in Python, Node.js and Java.",
   location: 'Rome, Italy',
   email: 'ahsan.deb@gmail.com',
   phone: '+39 393 513 9789',
@@ -41,16 +41,23 @@ export const thesis = {
     'The pipeline is decoupled into three stages, each analysed and improved on its own. Every experiment uses leakage-free, site-grouped 5-fold cross-validation, adopted after measuring how much grouping by panel inflates accuracy. Built with the archaeology department and trained on the department HPC cluster.',
   stages: [
     {
+      key: 'detect',
       name: 'Detect',
       model: 'YOLO11l',
       detail: 'Class-agnostic detector that finds every figure on the wall photo.'
     },
     {
+      key: 'classify',
       name: 'Classify',
       model: 'DINOv2 ViT-L',
       detail: 'Self-supervised backbone that labels each detected crop.'
     },
-    { name: 'Segment', model: 'SAM 2.1', detail: 'Box-prompted model that cuts out the exact figure.' }
+    {
+      key: 'segment',
+      name: 'Segment',
+      model: 'SAM 2.1',
+      detail: 'Box-prompted model that cuts out the exact figure.'
+    }
   ],
   dataset: [
     { value: '407', label: 'wall photos' },
@@ -255,15 +262,15 @@ export const skills = [
       'PyTorch',
       'TensorFlow',
       'Keras',
+      'scikit-learn',
+      'Transfer learning',
+      'NLP',
       'Ultralytics YOLO',
       'DINOv2',
       'SAM',
-      'scikit-learn',
       'OpenCV',
       'MediaPipe',
-      'DeepFace',
-      'Transfer learning',
-      'NLP'
+      'DeepFace'
     ]
   },
   {

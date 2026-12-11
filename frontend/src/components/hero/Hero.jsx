@@ -1,70 +1,31 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import RockPanel, { SCAN_MS } from './RockPanel';
+import { useRef, useState } from 'react';
+import LossLandscape, { RUN_COLORS } from './LossLandscape';
+import { OPTIMIZERS } from './landscape';
 import useMediaQuery from '../../hooks/useMediaQuery';
 import { DownloadIcon } from '../icons';
 import { profile } from '../../data/portfolio';
 import './hero.css';
 
-const START_MS = 500;
-const TIMELINE = [
-  ['detect', START_MS],
-  ['classify', START_MS + SCAN_MS + 300],
-  ['segment', START_MS + SCAN_MS + 1250],
-  ['done', START_MS + SCAN_MS + 2400]
-];
-
-const STEPS = [
-  { stage: 'detect', name: 'Detect', model: 'YOLO11l, class-agnostic' },
-  { stage: 'classify', name: 'Classify', model: 'DINOv2 ViT-L' },
-  { stage: 'segment', name: 'Segment', model: 'SAM 2.1, box-prompted' }
-];
-
-const ORDER = ['idle', 'detect', 'classify', 'segment', 'done'];
-
-function stepState(step, stage) {
-  const at = ORDER.indexOf(stage);
-  const own = ORDER.indexOf(step.stage);
-  if (at > own) return 'complete';
-  if (at === own) return 'active';
-  return 'pending';
+function runStatus(run) {
+  if (!run.done) return 'descending';
+  return run.global ? 'global minimum' : 'local minimum';
 }
 
 export default function Hero() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const portrait = useMediaQuery('(max-aspect-ratio: 1/1)');
-  const [stage, setStage] = useState(reducedMotion ? 'done' : 'idle');
-  const [run, setRun] = useState(0);
-  const timers = useRef([]);
-
-  const clearTimers = () => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-  };
-
-  useEffect(() => {
-    clearTimers();
-    if (reducedMotion) {
-      setStage('done');
-      return clearTimers;
-    }
-    setStage('idle');
-    timers.current = TIMELINE.map(([name, at]) => setTimeout(() => setStage(name), at));
-    return clearTimers;
-  }, [run, reducedMotion, portrait]);
-
-  const replay = useCallback(() => {
-    setStage('idle');
-    setRun((n) => n + 1);
-  }, []);
+  const portrait = useMediaQuery('(max-aspect-ratio: 17/20)');
+  const [optimizer, setOptimizer] = useState('adam');
+  const [runs, setRuns] = useState([]);
+  const mapRef = useRef(null);
 
   return (
     <header id="top" className="hero">
-      <div className="hero__stone" />
-      <RockPanel
-        key={`${portrait ? 'portrait' : 'landscape'}-${run}`}
-        layoutName={portrait ? 'portrait' : 'landscape'}
-        stage={stage}
+      <LossLandscape
+        ref={mapRef}
+        kind={portrait ? 'portrait' : 'landscape'}
+        optimizer={optimizer}
         instant={reducedMotion}
+        onRuns={setRuns}
       />
 
       <nav className="hero__nav" aria-label="Sections">
@@ -97,7 +58,7 @@ export default function Hero() {
           {profile.resumes.map((resume) => (
             <a
               key={resume.path}
-              className="button button--light"
+              className="button button--dark"
               href={resume.path}
               download={resume.fileName}
             >
@@ -111,28 +72,37 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero__pipeline">
-        <ol className="steps" aria-label="Thesis pipeline">
-          {STEPS.map((step, i) => (
-            <li key={step.stage} className={`step step--${stepState(step, stage)}`}>
-              <span className="step__num">{i + 1}</span>
-              <span className="step__name">{step.name}</span>
-              <span className="step__model">{step.model}</span>
+      <section className="lab" aria-label="Gradient descent demo">
+        <p className="lab__hint">Click or tap the map to run gradient descent with</p>
+        <div className="lab__opts" role="group" aria-label="Optimizer">
+          {Object.entries(OPTIMIZERS).map(([key, o]) => (
+            <button
+              key={key}
+              type="button"
+              className="lab__opt"
+              aria-pressed={optimizer === key}
+              style={{ '--run': RUN_COLORS[key] }}
+              onClick={() => setOptimizer(key)}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        <ol className="lab__runs">
+          {runs.map((run) => (
+            <li key={run.id} className="lab__run" style={{ '--run': RUN_COLORS[run.opt] }}>
+              <span className="lab__swatch" />
+              <span className="lab__name">{OPTIMIZERS[run.opt].label}</span>
+              <span className="lab__num">step {run.step}</span>
+              <span className="lab__num">loss {run.loss.toFixed(3)}</span>
+              <span className="lab__status">{runStatus(run)}</span>
             </li>
           ))}
         </ol>
-        <p className="hero__caption">
-          My thesis pipeline, sketched on a drawn rock-art panel.
-          {!reducedMotion && (
-            <>
-              {' '}
-              <button type="button" className="hero__replay" onClick={replay} disabled={stage !== 'done'}>
-                Run it again
-              </button>
-            </>
-          )}
-        </p>
-      </div>
+        <button type="button" className="lab__random" onClick={() => mapRef.current?.randomRun(optimizer)}>
+          Start from a random point
+        </button>
+      </section>
     </header>
   );
 }
