@@ -4,9 +4,11 @@ Personal portfolio of Ahsan Ali, AI/ML and software engineer, Master's student i
 
 Live site: https://ahsanportfolio-ali.vercel.app
 
+The hero is a drawn rock-art panel with my thesis pipeline played over it: a class-agnostic detector sweep, a classification pass, then segmentation masks. The figures are hand-built SVG silhouettes, not images from the thesis dataset.
+
 ## Stack
 
-React 19, Tailwind CSS, Framer Motion, Spline (3D hero scene), built with Create React App and CRACO.
+React 19 with Create React App and CRACO, plain CSS, Archivo (self-hosted variable font). No UI framework and no runtime animation library.
 
 ## Run locally
 
@@ -22,6 +24,11 @@ Production build:
 yarn build
 ```
 
-## Editing content
+## Where things live
 
-All text content (profile, skills, projects, experience, education, awards) lives in `frontend/src/data/portfolio.js`. Resume PDFs are served from `frontend/public/assets/`.
+- `frontend/src/data/portfolio.js`: all text content (profile, thesis, projects, experience, education, awards, skills)
+- `frontend/src/components/hero/rockArt.js`: figure silhouettes and their placement for landscape and portrait screens
+- `frontend/src/components/hero/RockPanel.jsx`: the painted panel and the detection overlay
+- `frontend/src/assets/stone.webp`: rock texture
+- `frontend/public/assets/`: resume PDFs
+- `frontend/public/og-image.jpg`: link preview image
